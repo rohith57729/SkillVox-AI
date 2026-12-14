@@ -1,0 +1,46 @@
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.iml
+
+# Environment variables & secrets
+.env
+.env.local
+.env.*.local
+**/serviceAccountKey.json
+**/*-firebase-adminsdk-*.json
+android/android/app/google-services.json
+android/lib/config/firebase_options.dart
+firebase/.firebaserc
+
+# Node / Web / Firebase Functions
+node_modules/
+web/dist/
+web/build/
+firebase/functions/lib/
+npm-debug.log*
+
+# Flutter / Dart / Android
+android/.dart_tool/
+android/.flutter-plugins
+android/.flutter-plugins-dependencies
+android/.packages
+android/build/
+android/android/.gradle/
+android/android/local.properties
+android/android/app/build/
+
+# Python / Backend
+backend/.venv/
+backend/venv/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Firebase Emulators
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+.firebase/
