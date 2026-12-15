@@ -4,6 +4,7 @@ from app.core.firebase_admin import AuthenticatedUser, verify_firebase_token
 from app.models.schemas import PronunciationResponse, TranscriptionResponse
 from app.services.pronunciation_analysis.assessor import assess_pronunciation
 from app.services.speech_to_text.transcriber import (
+    read_upload_with_limit,
     resolve_audio_mime_type,
     transcribe_audio,
 )
@@ -18,7 +19,7 @@ async def transcribe_endpoint(
     _user: AuthenticatedUser = Depends(verify_firebase_token),
 ) -> TranscriptionResponse:
     """Transcribe uploaded audio into text."""
-    audio_bytes = await audio.read()
+    audio_bytes = await read_upload_with_limit(audio)
     mime_type = resolve_audio_mime_type(audio.content_type, audio.filename)
     return await transcribe_audio(
         audio_bytes=audio_bytes,
@@ -35,7 +36,7 @@ async def pronunciation_endpoint(
     _user: AuthenticatedUser = Depends(verify_firebase_token),
 ) -> PronunciationResponse:
     """Assess user pronunciation against expected text."""
-    audio_bytes = await audio.read()
+    audio_bytes = await read_upload_with_limit(audio)
     mime_type = resolve_audio_mime_type(audio.content_type, audio.filename)
     return await assess_pronunciation(
         audio_bytes=audio_bytes,

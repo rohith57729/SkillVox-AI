@@ -1,9 +1,12 @@
+import logging
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
 import firebase_admin
+
+_logger = logging.getLogger(__name__)
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from firebase_admin import auth, credentials, firestore
@@ -94,9 +97,10 @@ def verify_firebase_token(
     try:
         decoded = auth.verify_id_token(creds.credentials)
     except Exception as exc:
+        _logger.warning("Firebase ID token verification failed: %s", exc)
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
-            detail=f"Invalid or expired Firebase ID token: {exc}",
+            detail="Invalid or expired Firebase ID token.",
         ) from exc
 
     return AuthenticatedUser(
@@ -158,37 +162,43 @@ def save_practice_session_and_update_progress(
     updated_progress: dict[str, Any] | None = None
     if scores:
         progress_ref = db.collection("progress").document(uid)
-        snap = progress_ref.get()
-        prev = snap.to_dict() if snap.exists else {}
-        prev_count = int(prev.get("completedSessions", 0))
-        new_count = prev_count + 1
 
-        def rolling_avg(key: str, score_key: str) -> float:
-            new_val = float(scores.get(score_key, 0.0))
-            if prev_count <= 0 or key not in prev:
-                return round(new_val, 2)
-            return round(((float(prev[key]) * prev_count) + new_val) / new_count, 2)
+        @firestore.transactional
+        def _update_progress_tx(transaction) -> dict[str, Any]:
+            snap = progress_ref.get(transaction=transaction)
+            prev = snap.to_dict() if snap.exists else {}
+            prev_count = int(prev.get("completedSessions", 0))
+            new_count = prev_count + 1
 
-        grammar_score = rolling_avg("grammarScore", "grammar")
-        fluency_score = rolling_avg("fluencyScore", "fluency")
-        vocabulary_score = rolling_avg("vocabularyScore", "vocabulary")
-        clarity_score = rolling_avg("clarityScore", "clarity")
-        overall_score = round(
-            (grammar_score + fluency_score + vocabulary_score + clarity_score) / 4.0,
-            2,
-        )
+            def rolling_avg(key: str, score_key: str) -> float:
+                new_val = float(scores.get(score_key, 0.0))
+                if prev_count <= 0 or key not in prev:
+                    return round(new_val, 2)
+                return round(((float(prev[key]) * prev_count) + new_val) / new_count, 2)
 
-        updated_progress = {
-            "userId": uid,
-            "grammarScore": grammar_score,
-            "fluencyScore": fluency_score,
-            "vocabularyScore": vocabulary_score,
-            "clarityScore": clarity_score,
-            "overallScore": overall_score,
-            "completedSessions": new_count,
-            "updatedAt": now,
-        }
-        progress_ref.set(updated_progress, merge=True)
+            grammar_score = rolling_avg("grammarScore", "grammar")
+            fluency_score = rolling_avg("fluencyScore", "fluency")
+            vocabulary_score = rolling_avg("vocabularyScore", "vocabulary")
+            clarity_score = rolling_avg("clarityScore", "clarity")
+            overall_score = round(
+                (grammar_score + fluency_score + vocabulary_score + clarity_score) / 4.0,
+                2,
+            )
+
+            tx_payload = {
+                "userId": uid,
+                "grammarScore": grammar_score,
+                "fluencyScore": fluency_score,
+                "vocabularyScore": vocabulary_score,
+                "clarityScore": clarity_score,
+                "overallScore": overall_score,
+                "completedSessions": new_count,
+                "updatedAt": now,
+            }
+            transaction.set(progress_ref, tx_payload, merge=True)
+            return tx_payload
+
+        updated_progress = _update_progress_tx(db.transaction())
 
     return doc_ref.id, updated_progress
 

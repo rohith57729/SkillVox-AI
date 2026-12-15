@@ -25,6 +25,7 @@ from app.services.live_recording.analyzer import (
     build_live_before_after,
 )
 from app.services.speech_to_text.transcriber import (
+    read_upload_with_limit,
     resolve_audio_mime_type,
     transcribe_audio,
 )
@@ -65,7 +66,7 @@ async def analyze_live_recording_endpoint(
     filename = "live_recording.webm"
     mime_type = "audio/webm"
     if audio is not None:
-        audio_bytes = await audio.read()
+        audio_bytes = await read_upload_with_limit(audio)
         filename = audio.filename or filename
         mime_type = resolve_audio_mime_type(audio.content_type, filename)
 

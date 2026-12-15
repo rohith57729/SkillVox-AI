@@ -1,107 +1,2995 @@
 {
-  "executed_at": "2026-12-15T10:13:55.415610+00:00",
+  "executed_at": "2026-12-15T14:00:22.428734+00:00",
   "target_url": "http://127.0.0.1:8000",
   "virtual_users": 100,
-  "duration_seconds": 60.4,
-  "total_requests": 10514,
-  "successful_requests": 10514,
+  "duration_seconds": 60.24,
+  "total_requests": 14576,
+  "successful_requests": 14576,
   "failed_requests": 0,
   "error_rate_pct": 0.0,
-  "rps": 174.08,
-  "avg_ms": 510.32,
-  "min_ms": 36.03,
-  "p50_ms": 365.21,
-  "p95_ms": 1405.88,
-  "p99_ms": 2288.29,
-  "max_ms": 5605.35,
+  "rps": 241.96,
+  "avg_ms": 357.26,
+  "min_ms": 25.94,
+  "p50_ms": 251.83,
+  "p95_ms": 972.02,
+  "p99_ms": 1707.56,
+  "max_ms": 5155.79,
   "endpoints": [
     {
       "endpoint": "/health",
-      "requests": 1314,
-      "passed": 1314,
+      "requests": 1824,
+      "passed": 1824,
       "failed": 0,
-      "rps": 21.76,
-      "avg_ms": 478.89,
-      "min_ms": 36.03,
-      "p95_ms": 1269.39,
-      "max_ms": 4382.41
+      "rps": 30.28,
+      "avg_ms": 354.73,
+      "min_ms": 27.45,
+      "p95_ms": 945.01,
+      "max_ms": 4904.67
     },
     {
       "endpoint": "/api/v1/status",
-      "requests": 1314,
-      "passed": 1314,
+      "requests": 1824,
+      "passed": 1824,
       "failed": 0,
-      "rps": 21.76,
-      "avg_ms": 507.14,
-      "min_ms": 39.61,
-      "p95_ms": 1339.06,
-      "max_ms": 3453.99
+      "rps": 30.28,
+      "avg_ms": 354.66,
+      "min_ms": 29.78,
+      "p95_ms": 938.18,
+      "max_ms": 4210.31
     },
     {
       "endpoint": "/api/v1/interview/questions",
-      "requests": 1316,
-      "passed": 1316,
+      "requests": 1822,
+      "passed": 1822,
       "failed": 0,
-      "rps": 21.79,
-      "avg_ms": 512.96,
-      "min_ms": 38.77,
-      "p95_ms": 1440.69,
-      "max_ms": 5605.35
+      "rps": 30.25,
+      "avg_ms": 351.07,
+      "min_ms": 26.47,
+      "p95_ms": 974.75,
+      "max_ms": 4583.6
     },
     {
       "endpoint": "/api/v1/live-recording/topics",
-      "requests": 1316,
-      "passed": 1316,
+      "requests": 1824,
+      "passed": 1824,
       "failed": 0,
-      "rps": 21.79,
-      "avg_ms": 529.58,
-      "min_ms": 40.16,
-      "p95_ms": 1487.19,
-      "max_ms": 4815.45
+      "rps": 30.28,
+      "avg_ms": 358.74,
+      "min_ms": 27.24,
+      "p95_ms": 959.55,
+      "max_ms": 4734.97
     },
     {
       "endpoint": "/api/v1/languages/capabilities",
-      "requests": 1312,
-      "passed": 1312,
+      "requests": 1822,
+      "passed": 1822,
       "failed": 0,
-      "rps": 21.72,
-      "avg_ms": 515.28,
-      "min_ms": 41.26,
-      "p95_ms": 1485.23,
-      "max_ms": 3648.02
+      "rps": 30.25,
+      "avg_ms": 364.5,
+      "min_ms": 26.51,
+      "p95_ms": 976.05,
+      "max_ms": 4833.72
     },
     {
       "endpoint": "/api/v1/group-discussion/topics",
-      "requests": 1314,
-      "passed": 1314,
+      "requests": 1819,
+      "passed": 1819,
       "failed": 0,
-      "rps": 21.76,
-      "avg_ms": 511.49,
-      "min_ms": 36.73,
-      "p95_ms": 1382.71,
-      "max_ms": 5219.41
+      "rps": 30.2,
+      "avg_ms": 354.12,
+      "min_ms": 28.2,
+      "p95_ms": 973.56,
+      "max_ms": 5155.79
     },
     {
       "endpoint": "/api/v1/lab/debate/topics",
-      "requests": 1314,
-      "passed": 1314,
+      "requests": 1819,
+      "passed": 1819,
       "failed": 0,
-      "rps": 21.76,
-      "avg_ms": 507.97,
-      "min_ms": 38.98,
-      "p95_ms": 1359.66,
-      "max_ms": 5570.63
+      "rps": 30.2,
+      "avg_ms": 360.63,
+      "min_ms": 25.94,
+      "p95_ms": 1043.64,
+      "max_ms": 3426.53
     },
     {
       "endpoint": "/openapi.json",
-      "requests": 1314,
-      "passed": 1314,
+      "requests": 1822,
+      "passed": 1822,
       "failed": 0,
-      "rps": 21.76,
-      "avg_ms": 519.21,
-      "min_ms": 47.83,
-      "p95_ms": 1459.99,
-      "max_ms": 5314.0
+      "rps": 30.25,
+      "avg_ms": 359.62,
+      "min_ms": 29.18,
+      "p95_ms": 905.58,
+      "max_ms": 4662.11
     }
-  ]
+  ],
+  "test_cases": [
+    {
+      "id": "LD-001",
+      "category": "Global SLA",
+      "title": "100 Concurrent Virtual Users executed continuously",
+      "target": "100 VUs",
+      "expected": ">= 100 VUs active",
+      "actual": "100 VUs completed",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-002",
+      "category": "Global SLA",
+      "title": "Sustained load test duration target (>= 60s)",
+      "target": "Load Window",
+      "expected": ">= 60s",
+      "actual": "60.24s",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-003",
+      "category": "Global SLA",
+      "title": "Total Requests Throughput Volume (>= 2000 reqs)",
+      "target": "All 8 Endpoints",
+      "expected": ">= 2000 requests",
+      "actual": "14576 requests",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-004",
+      "category": "Global SLA",
+      "title": "Overall Error Rate == 0.00%",
+      "target": "All 8 Endpoints",
+      "expected": "0.00% HTTP errors",
+      "actual": "0.0% (0 failed)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-005",
+      "category": "Global SLA",
+      "title": "Throughput (RPS >= 50 req/sec)",
+      "target": "All 8 Endpoints",
+      "expected": ">= 50 req/sec",
+      "actual": "241.96 req/sec",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-006",
+      "category": "Global SLA",
+      "title": "Average Response Time < 1500ms",
+      "target": "All 8 Endpoints",
+      "expected": "< 1500ms",
+      "actual": "357.26ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-007",
+      "category": "Global SLA",
+      "title": "Median p50 Response Time < 1000ms",
+      "target": "All 8 Endpoints",
+      "expected": "< 1000ms",
+      "actual": "251.83ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-008",
+      "category": "Global SLA",
+      "title": "Fastest Response Time < 250ms",
+      "target": "All 8 Endpoints",
+      "expected": "< 250ms",
+      "actual": "25.94ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-009",
+      "category": "Endpoint SLA",
+      "title": "/health: 100% HTTP 2xx pass rate",
+      "target": "/health",
+      "expected": "0 failures",
+      "actual": "1824/1824 passed",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-010",
+      "category": "Endpoint SLA",
+      "title": "/health: Throughput >= 10 RPS",
+      "target": "/health",
+      "expected": ">= 10 req/sec",
+      "actual": "30.28 req/sec",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-011",
+      "category": "Endpoint SLA",
+      "title": "/health: Average latency < 1500ms",
+      "target": "/health",
+      "expected": "< 1500ms",
+      "actual": "354.73ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-012",
+      "category": "Endpoint SLA",
+      "title": "/health: Min response time < 250ms",
+      "target": "/health",
+      "expected": "< 250ms",
+      "actual": "27.45ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-013",
+      "category": "Endpoint SLA",
+      "title": "/api/v1/status: 100% HTTP 2xx pass rate",
+      "target": "/api/v1/status",
+      "expected": "0 failures",
+      "actual": "1824/1824 passed",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-014",
+      "category": "Endpoint SLA",
+      "title": "/api/v1/status: Throughput >= 10 RPS",
+      "target": "/api/v1/status",
+      "expected": ">= 10 req/sec",
+      "actual": "30.28 req/sec",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-015",
+      "category": "Endpoint SLA",
+      "title": "/api/v1/status: Average latency < 1500ms",
+      "target": "/api/v1/status",
+      "expected": "< 1500ms",
+      "actual": "354.66ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-016",
+      "category": "Endpoint SLA",
+      "title": "/api/v1/status: Min response time < 250ms",
+      "target": "/api/v1/status",
+      "expected": "< 250ms",
+      "actual": "29.78ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-017",
+      "category": "Endpoint SLA",
+      "title": "/api/v1/interview/questions: 100% HTTP 2xx pass rate",
+      "target": "/api/v1/interview/questions",
+      "expected": "0 failures",
+      "actual": "1822/1822 passed",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-018",
+      "category": "Endpoint SLA",
+      "title": "/api/v1/interview/questions: Throughput >= 10 RPS",
+      "target": "/api/v1/interview/questions",
+      "expected": ">= 10 req/sec",
+      "actual": "30.25 req/sec",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-019",
+      "category": "Endpoint SLA",
+      "title": "/api/v1/interview/questions: Average latency < 1500ms",
+      "target": "/api/v1/interview/questions",
+      "expected": "< 1500ms",
+      "actual": "351.07ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-020",
+      "category": "Endpoint SLA",
+      "title": "/api/v1/interview/questions: Min response time < 250ms",
+      "target": "/api/v1/interview/questions",
+      "expected": "< 250ms",
+      "actual": "26.47ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-021",
+      "category": "Endpoint SLA",
+      "title": "/api/v1/live-recording/topics: 100% HTTP 2xx pass rate",
+      "target": "/api/v1/live-recording/topics",
+      "expected": "0 failures",
+      "actual": "1824/1824 passed",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-022",
+      "category": "Endpoint SLA",
+      "title": "/api/v1/live-recording/topics: Throughput >= 10 RPS",
+      "target": "/api/v1/live-recording/topics",
+      "expected": ">= 10 req/sec",
+      "actual": "30.28 req/sec",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-023",
+      "category": "Endpoint SLA",
+      "title": "/api/v1/live-recording/topics: Average latency < 1500ms",
+      "target": "/api/v1/live-recording/topics",
+      "expected": "< 1500ms",
+      "actual": "358.74ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-024",
+      "category": "Endpoint SLA",
+      "title": "/api/v1/live-recording/topics: Min response time < 250ms",
+      "target": "/api/v1/live-recording/topics",
+      "expected": "< 250ms",
+      "actual": "27.24ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-025",
+      "category": "Endpoint SLA",
+      "title": "/api/v1/languages/capabilities: 100% HTTP 2xx pass rate",
+      "target": "/api/v1/languages/capabilities",
+      "expected": "0 failures",
+      "actual": "1822/1822 passed",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-026",
+      "category": "Endpoint SLA",
+      "title": "/api/v1/languages/capabilities: Throughput >= 10 RPS",
+      "target": "/api/v1/languages/capabilities",
+      "expected": ">= 10 req/sec",
+      "actual": "30.25 req/sec",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-027",
+      "category": "Endpoint SLA",
+      "title": "/api/v1/languages/capabilities: Average latency < 1500ms",
+      "target": "/api/v1/languages/capabilities",
+      "expected": "< 1500ms",
+      "actual": "364.5ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-028",
+      "category": "Endpoint SLA",
+      "title": "/api/v1/languages/capabilities: Min response time < 250ms",
+      "target": "/api/v1/languages/capabilities",
+      "expected": "< 250ms",
+      "actual": "26.51ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-029",
+      "category": "Endpoint SLA",
+      "title": "/api/v1/group-discussion/topics: 100% HTTP 2xx pass rate",
+      "target": "/api/v1/group-discussion/topics",
+      "expected": "0 failures",
+      "actual": "1819/1819 passed",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-030",
+      "category": "Endpoint SLA",
+      "title": "/api/v1/group-discussion/topics: Throughput >= 10 RPS",
+      "target": "/api/v1/group-discussion/topics",
+      "expected": ">= 10 req/sec",
+      "actual": "30.2 req/sec",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-031",
+      "category": "Endpoint SLA",
+      "title": "/api/v1/group-discussion/topics: Average latency < 1500ms",
+      "target": "/api/v1/group-discussion/topics",
+      "expected": "< 1500ms",
+      "actual": "354.12ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-032",
+      "category": "Endpoint SLA",
+      "title": "/api/v1/group-discussion/topics: Min response time < 250ms",
+      "target": "/api/v1/group-discussion/topics",
+      "expected": "< 250ms",
+      "actual": "28.2ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-033",
+      "category": "Endpoint SLA",
+      "title": "/api/v1/lab/debate/topics: 100% HTTP 2xx pass rate",
+      "target": "/api/v1/lab/debate/topics",
+      "expected": "0 failures",
+      "actual": "1819/1819 passed",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-034",
+      "category": "Endpoint SLA",
+      "title": "/api/v1/lab/debate/topics: Throughput >= 10 RPS",
+      "target": "/api/v1/lab/debate/topics",
+      "expected": ">= 10 req/sec",
+      "actual": "30.2 req/sec",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-035",
+      "category": "Endpoint SLA",
+      "title": "/api/v1/lab/debate/topics: Average latency < 1500ms",
+      "target": "/api/v1/lab/debate/topics",
+      "expected": "< 1500ms",
+      "actual": "360.63ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-036",
+      "category": "Endpoint SLA",
+      "title": "/api/v1/lab/debate/topics: Min response time < 250ms",
+      "target": "/api/v1/lab/debate/topics",
+      "expected": "< 250ms",
+      "actual": "25.94ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-037",
+      "category": "Endpoint SLA",
+      "title": "/openapi.json: 100% HTTP 2xx pass rate",
+      "target": "/openapi.json",
+      "expected": "0 failures",
+      "actual": "1822/1822 passed",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-038",
+      "category": "Endpoint SLA",
+      "title": "/openapi.json: Throughput >= 10 RPS",
+      "target": "/openapi.json",
+      "expected": ">= 10 req/sec",
+      "actual": "30.25 req/sec",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-039",
+      "category": "Endpoint SLA",
+      "title": "/openapi.json: Average latency < 1500ms",
+      "target": "/openapi.json",
+      "expected": "< 1500ms",
+      "actual": "359.62ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-040",
+      "category": "Endpoint SLA",
+      "title": "/openapi.json: Min response time < 250ms",
+      "target": "/openapi.json",
+      "expected": "< 250ms",
+      "actual": "29.18ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-041",
+      "category": "Virtual User Session",
+      "title": "Virtual User #001 completed continuous 60s request loop cleanly",
+      "target": "VU-001",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "143/143 passed (avg 365.24ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-042",
+      "category": "Virtual User Session",
+      "title": "Virtual User #002 completed continuous 60s request loop cleanly",
+      "target": "VU-002",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "155/155 passed (avg 333.32ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-043",
+      "category": "Virtual User Session",
+      "title": "Virtual User #003 completed continuous 60s request loop cleanly",
+      "target": "VU-003",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "148/148 passed (avg 351.77ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-044",
+      "category": "Virtual User Session",
+      "title": "Virtual User #004 completed continuous 60s request loop cleanly",
+      "target": "VU-004",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "149/149 passed (avg 349.54ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-045",
+      "category": "Virtual User Session",
+      "title": "Virtual User #005 completed continuous 60s request loop cleanly",
+      "target": "VU-005",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "144/144 passed (avg 363.48ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-046",
+      "category": "Virtual User Session",
+      "title": "Virtual User #006 completed continuous 60s request loop cleanly",
+      "target": "VU-006",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "160/160 passed (avg 321.65ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-047",
+      "category": "Virtual User Session",
+      "title": "Virtual User #007 completed continuous 60s request loop cleanly",
+      "target": "VU-007",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "146/146 passed (avg 357.36ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-048",
+      "category": "Virtual User Session",
+      "title": "Virtual User #008 completed continuous 60s request loop cleanly",
+      "target": "VU-008",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "147/147 passed (avg 355.05ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-049",
+      "category": "Virtual User Session",
+      "title": "Virtual User #009 completed continuous 60s request loop cleanly",
+      "target": "VU-009",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "158/158 passed (avg 325.16ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-050",
+      "category": "Virtual User Session",
+      "title": "Virtual User #010 completed continuous 60s request loop cleanly",
+      "target": "VU-010",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "148/148 passed (avg 351.73ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-051",
+      "category": "Virtual User Session",
+      "title": "Virtual User #011 completed continuous 60s request loop cleanly",
+      "target": "VU-011",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "154/154 passed (avg 337.36ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-052",
+      "category": "Virtual User Session",
+      "title": "Virtual User #012 completed continuous 60s request loop cleanly",
+      "target": "VU-012",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "143/143 passed (avg 365.31ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-053",
+      "category": "Virtual User Session",
+      "title": "Virtual User #013 completed continuous 60s request loop cleanly",
+      "target": "VU-013",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "150/150 passed (avg 347.03ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-054",
+      "category": "Virtual User Session",
+      "title": "Virtual User #014 completed continuous 60s request loop cleanly",
+      "target": "VU-014",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "137/137 passed (avg 384.06ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-055",
+      "category": "Virtual User Session",
+      "title": "Virtual User #015 completed continuous 60s request loop cleanly",
+      "target": "VU-015",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "139/139 passed (avg 378.49ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-056",
+      "category": "Virtual User Session",
+      "title": "Virtual User #016 completed continuous 60s request loop cleanly",
+      "target": "VU-016",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "130/130 passed (avg 405.46ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-057",
+      "category": "Virtual User Session",
+      "title": "Virtual User #017 completed continuous 60s request loop cleanly",
+      "target": "VU-017",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "154/154 passed (avg 334.88ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-058",
+      "category": "Virtual User Session",
+      "title": "Virtual User #018 completed continuous 60s request loop cleanly",
+      "target": "VU-018",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "147/147 passed (avg 355.01ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-059",
+      "category": "Virtual User Session",
+      "title": "Virtual User #019 completed continuous 60s request loop cleanly",
+      "target": "VU-019",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "156/156 passed (avg 329.27ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-060",
+      "category": "Virtual User Session",
+      "title": "Virtual User #020 completed continuous 60s request loop cleanly",
+      "target": "VU-020",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "140/140 passed (avg 373.08ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-061",
+      "category": "Virtual User Session",
+      "title": "Virtual User #021 completed continuous 60s request loop cleanly",
+      "target": "VU-021",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "130/130 passed (avg 406.66ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-062",
+      "category": "Virtual User Session",
+      "title": "Virtual User #022 completed continuous 60s request loop cleanly",
+      "target": "VU-022",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "142/142 passed (avg 367.84ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-063",
+      "category": "Virtual User Session",
+      "title": "Virtual User #023 completed continuous 60s request loop cleanly",
+      "target": "VU-023",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "134/134 passed (avg 392.84ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-064",
+      "category": "Virtual User Session",
+      "title": "Virtual User #024 completed continuous 60s request loop cleanly",
+      "target": "VU-024",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "126/126 passed (avg 422.04ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-065",
+      "category": "Virtual User Session",
+      "title": "Virtual User #025 completed continuous 60s request loop cleanly",
+      "target": "VU-025",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "130/130 passed (avg 406.13ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-066",
+      "category": "Virtual User Session",
+      "title": "Virtual User #026 completed continuous 60s request loop cleanly",
+      "target": "VU-026",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "152/152 passed (avg 340.2ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-067",
+      "category": "Virtual User Session",
+      "title": "Virtual User #027 completed continuous 60s request loop cleanly",
+      "target": "VU-027",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "149/149 passed (avg 349.05ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-068",
+      "category": "Virtual User Session",
+      "title": "Virtual User #028 completed continuous 60s request loop cleanly",
+      "target": "VU-028",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "144/144 passed (avg 361.95ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-069",
+      "category": "Virtual User Session",
+      "title": "Virtual User #029 completed continuous 60s request loop cleanly",
+      "target": "VU-029",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "143/143 passed (avg 364.84ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-070",
+      "category": "Virtual User Session",
+      "title": "Virtual User #030 completed continuous 60s request loop cleanly",
+      "target": "VU-030",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "163/163 passed (avg 314.98ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-071",
+      "category": "Virtual User Session",
+      "title": "Virtual User #031 completed continuous 60s request loop cleanly",
+      "target": "VU-031",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "143/143 passed (avg 365.05ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-072",
+      "category": "Virtual User Session",
+      "title": "Virtual User #032 completed continuous 60s request loop cleanly",
+      "target": "VU-032",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "154/154 passed (avg 335.07ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-073",
+      "category": "Virtual User Session",
+      "title": "Virtual User #033 completed continuous 60s request loop cleanly",
+      "target": "VU-033",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "149/149 passed (avg 348.41ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-074",
+      "category": "Virtual User Session",
+      "title": "Virtual User #034 completed continuous 60s request loop cleanly",
+      "target": "VU-034",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "128/128 passed (avg 415.32ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-075",
+      "category": "Virtual User Session",
+      "title": "Virtual User #035 completed continuous 60s request loop cleanly",
+      "target": "VU-035",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "148/148 passed (avg 351.54ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-076",
+      "category": "Virtual User Session",
+      "title": "Virtual User #036 completed continuous 60s request loop cleanly",
+      "target": "VU-036",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "146/146 passed (avg 357.29ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-077",
+      "category": "Virtual User Session",
+      "title": "Virtual User #037 completed continuous 60s request loop cleanly",
+      "target": "VU-037",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "150/150 passed (avg 346.2ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-078",
+      "category": "Virtual User Session",
+      "title": "Virtual User #038 completed continuous 60s request loop cleanly",
+      "target": "VU-038",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "149/149 passed (avg 349.91ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-079",
+      "category": "Virtual User Session",
+      "title": "Virtual User #039 completed continuous 60s request loop cleanly",
+      "target": "VU-039",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "146/146 passed (avg 356.27ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-080",
+      "category": "Virtual User Session",
+      "title": "Virtual User #040 completed continuous 60s request loop cleanly",
+      "target": "VU-040",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "133/133 passed (avg 395.98ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-081",
+      "category": "Virtual User Session",
+      "title": "Virtual User #041 completed continuous 60s request loop cleanly",
+      "target": "VU-041",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "152/152 passed (avg 340.92ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-082",
+      "category": "Virtual User Session",
+      "title": "Virtual User #042 completed continuous 60s request loop cleanly",
+      "target": "VU-042",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "142/142 passed (avg 367.95ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-083",
+      "category": "Virtual User Session",
+      "title": "Virtual User #043 completed continuous 60s request loop cleanly",
+      "target": "VU-043",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "144/144 passed (avg 360.94ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-084",
+      "category": "Virtual User Session",
+      "title": "Virtual User #044 completed continuous 60s request loop cleanly",
+      "target": "VU-044",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "136/136 passed (avg 387.15ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-085",
+      "category": "Virtual User Session",
+      "title": "Virtual User #045 completed continuous 60s request loop cleanly",
+      "target": "VU-045",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "157/157 passed (avg 328.83ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-086",
+      "category": "Virtual User Session",
+      "title": "Virtual User #046 completed continuous 60s request loop cleanly",
+      "target": "VU-046",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "139/139 passed (avg 377.38ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-087",
+      "category": "Virtual User Session",
+      "title": "Virtual User #047 completed continuous 60s request loop cleanly",
+      "target": "VU-047",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "142/142 passed (avg 368.83ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-088",
+      "category": "Virtual User Session",
+      "title": "Virtual User #048 completed continuous 60s request loop cleanly",
+      "target": "VU-048",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "151/151 passed (avg 344.77ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-089",
+      "category": "Virtual User Session",
+      "title": "Virtual User #049 completed continuous 60s request loop cleanly",
+      "target": "VU-049",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "150/150 passed (avg 346.74ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-090",
+      "category": "Virtual User Session",
+      "title": "Virtual User #050 completed continuous 60s request loop cleanly",
+      "target": "VU-050",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "148/148 passed (avg 350.3ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-091",
+      "category": "Virtual User Session",
+      "title": "Virtual User #051 completed continuous 60s request loop cleanly",
+      "target": "VU-051",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "155/155 passed (avg 333.98ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-092",
+      "category": "Virtual User Session",
+      "title": "Virtual User #052 completed continuous 60s request loop cleanly",
+      "target": "VU-052",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "126/126 passed (avg 419.85ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-093",
+      "category": "Virtual User Session",
+      "title": "Virtual User #053 completed continuous 60s request loop cleanly",
+      "target": "VU-053",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "150/150 passed (avg 345.17ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-094",
+      "category": "Virtual User Session",
+      "title": "Virtual User #054 completed continuous 60s request loop cleanly",
+      "target": "VU-054",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "151/151 passed (avg 344.33ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-095",
+      "category": "Virtual User Session",
+      "title": "Virtual User #055 completed continuous 60s request loop cleanly",
+      "target": "VU-055",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "145/145 passed (avg 359.71ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-096",
+      "category": "Virtual User Session",
+      "title": "Virtual User #056 completed continuous 60s request loop cleanly",
+      "target": "VU-056",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "142/142 passed (avg 368.16ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-097",
+      "category": "Virtual User Session",
+      "title": "Virtual User #057 completed continuous 60s request loop cleanly",
+      "target": "VU-057",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "156/156 passed (avg 329.84ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-098",
+      "category": "Virtual User Session",
+      "title": "Virtual User #058 completed continuous 60s request loop cleanly",
+      "target": "VU-058",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "155/155 passed (avg 330.67ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-099",
+      "category": "Virtual User Session",
+      "title": "Virtual User #059 completed continuous 60s request loop cleanly",
+      "target": "VU-059",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "138/138 passed (avg 381.37ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-100",
+      "category": "Virtual User Session",
+      "title": "Virtual User #060 completed continuous 60s request loop cleanly",
+      "target": "VU-060",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "139/139 passed (avg 379.31ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-101",
+      "category": "Virtual User Session",
+      "title": "Virtual User #061 completed continuous 60s request loop cleanly",
+      "target": "VU-061",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "147/147 passed (avg 352.99ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-102",
+      "category": "Virtual User Session",
+      "title": "Virtual User #062 completed continuous 60s request loop cleanly",
+      "target": "VU-062",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "141/141 passed (avg 371.74ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-103",
+      "category": "Virtual User Session",
+      "title": "Virtual User #063 completed continuous 60s request loop cleanly",
+      "target": "VU-063",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "147/147 passed (avg 352.88ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-104",
+      "category": "Virtual User Session",
+      "title": "Virtual User #064 completed continuous 60s request loop cleanly",
+      "target": "VU-064",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "138/138 passed (avg 380.91ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-105",
+      "category": "Virtual User Session",
+      "title": "Virtual User #065 completed continuous 60s request loop cleanly",
+      "target": "VU-065",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "139/139 passed (avg 376.58ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-106",
+      "category": "Virtual User Session",
+      "title": "Virtual User #066 completed continuous 60s request loop cleanly",
+      "target": "VU-066",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "131/131 passed (avg 402.7ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-107",
+      "category": "Virtual User Session",
+      "title": "Virtual User #067 completed continuous 60s request loop cleanly",
+      "target": "VU-067",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "144/144 passed (avg 361.55ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-108",
+      "category": "Virtual User Session",
+      "title": "Virtual User #068 completed continuous 60s request loop cleanly",
+      "target": "VU-068",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "124/124 passed (avg 427.07ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-109",
+      "category": "Virtual User Session",
+      "title": "Virtual User #069 completed continuous 60s request loop cleanly",
+      "target": "VU-069",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "150/150 passed (avg 344.05ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-110",
+      "category": "Virtual User Session",
+      "title": "Virtual User #070 completed continuous 60s request loop cleanly",
+      "target": "VU-070",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "170/170 passed (avg 298.85ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-111",
+      "category": "Virtual User Session",
+      "title": "Virtual User #071 completed continuous 60s request loop cleanly",
+      "target": "VU-071",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "155/155 passed (avg 333.28ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-112",
+      "category": "Virtual User Session",
+      "title": "Virtual User #072 completed continuous 60s request loop cleanly",
+      "target": "VU-072",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "158/158 passed (avg 324.47ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-113",
+      "category": "Virtual User Session",
+      "title": "Virtual User #073 completed continuous 60s request loop cleanly",
+      "target": "VU-073",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "144/144 passed (avg 361.14ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-114",
+      "category": "Virtual User Session",
+      "title": "Virtual User #074 completed continuous 60s request loop cleanly",
+      "target": "VU-074",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "140/140 passed (avg 374.85ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-115",
+      "category": "Virtual User Session",
+      "title": "Virtual User #075 completed continuous 60s request loop cleanly",
+      "target": "VU-075",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "145/145 passed (avg 358.36ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-116",
+      "category": "Virtual User Session",
+      "title": "Virtual User #076 completed continuous 60s request loop cleanly",
+      "target": "VU-076",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "152/152 passed (avg 341.38ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-117",
+      "category": "Virtual User Session",
+      "title": "Virtual User #077 completed continuous 60s request loop cleanly",
+      "target": "VU-077",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "148/148 passed (avg 351.08ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-118",
+      "category": "Virtual User Session",
+      "title": "Virtual User #078 completed continuous 60s request loop cleanly",
+      "target": "VU-078",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "145/145 passed (avg 358.13ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-119",
+      "category": "Virtual User Session",
+      "title": "Virtual User #079 completed continuous 60s request loop cleanly",
+      "target": "VU-079",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "156/156 passed (avg 330.93ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-120",
+      "category": "Virtual User Session",
+      "title": "Virtual User #080 completed continuous 60s request loop cleanly",
+      "target": "VU-080",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "142/142 passed (avg 368.87ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-121",
+      "category": "Virtual User Session",
+      "title": "Virtual User #081 completed continuous 60s request loop cleanly",
+      "target": "VU-081",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "168/168 passed (avg 303.97ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-122",
+      "category": "Virtual User Session",
+      "title": "Virtual User #082 completed continuous 60s request loop cleanly",
+      "target": "VU-082",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "155/155 passed (avg 331.32ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-123",
+      "category": "Virtual User Session",
+      "title": "Virtual User #083 completed continuous 60s request loop cleanly",
+      "target": "VU-083",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "129/129 passed (avg 409.52ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-124",
+      "category": "Virtual User Session",
+      "title": "Virtual User #084 completed continuous 60s request loop cleanly",
+      "target": "VU-084",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "157/157 passed (avg 328.54ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-125",
+      "category": "Virtual User Session",
+      "title": "Virtual User #085 completed continuous 60s request loop cleanly",
+      "target": "VU-085",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "141/141 passed (avg 370.2ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-126",
+      "category": "Virtual User Session",
+      "title": "Virtual User #086 completed continuous 60s request loop cleanly",
+      "target": "VU-086",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "144/144 passed (avg 360.65ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-127",
+      "category": "Virtual User Session",
+      "title": "Virtual User #087 completed continuous 60s request loop cleanly",
+      "target": "VU-087",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "133/133 passed (avg 395.97ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-128",
+      "category": "Virtual User Session",
+      "title": "Virtual User #088 completed continuous 60s request loop cleanly",
+      "target": "VU-088",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "141/141 passed (avg 371.44ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-129",
+      "category": "Virtual User Session",
+      "title": "Virtual User #089 completed continuous 60s request loop cleanly",
+      "target": "VU-089",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "146/146 passed (avg 356.8ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-130",
+      "category": "Virtual User Session",
+      "title": "Virtual User #090 completed continuous 60s request loop cleanly",
+      "target": "VU-090",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "146/146 passed (avg 354.5ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-131",
+      "category": "Virtual User Session",
+      "title": "Virtual User #091 completed continuous 60s request loop cleanly",
+      "target": "VU-091",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "147/147 passed (avg 353.68ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-132",
+      "category": "Virtual User Session",
+      "title": "Virtual User #092 completed continuous 60s request loop cleanly",
+      "target": "VU-092",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "157/157 passed (avg 327.74ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-133",
+      "category": "Virtual User Session",
+      "title": "Virtual User #093 completed continuous 60s request loop cleanly",
+      "target": "VU-093",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "142/142 passed (avg 367.74ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-134",
+      "category": "Virtual User Session",
+      "title": "Virtual User #094 completed continuous 60s request loop cleanly",
+      "target": "VU-094",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "148/148 passed (avg 350.54ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-135",
+      "category": "Virtual User Session",
+      "title": "Virtual User #095 completed continuous 60s request loop cleanly",
+      "target": "VU-095",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "152/152 passed (avg 339.24ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-136",
+      "category": "Virtual User Session",
+      "title": "Virtual User #096 completed continuous 60s request loop cleanly",
+      "target": "VU-096",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "144/144 passed (avg 361.62ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-137",
+      "category": "Virtual User Session",
+      "title": "Virtual User #097 completed continuous 60s request loop cleanly",
+      "target": "VU-097",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "133/133 passed (avg 395.34ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-138",
+      "category": "Virtual User Session",
+      "title": "Virtual User #098 completed continuous 60s request loop cleanly",
+      "target": "VU-098",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "154/154 passed (avg 335.15ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-139",
+      "category": "Virtual User Session",
+      "title": "Virtual User #099 completed continuous 60s request loop cleanly",
+      "target": "VU-099",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "156/156 passed (avg 330.72ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-140",
+      "category": "Virtual User Session",
+      "title": "Virtual User #100 completed continuous 60s request loop cleanly",
+      "target": "VU-100",
+      "expected": ">= 20 requests & 0 failures",
+      "actual": "142/142 passed (avg 366.86ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-141",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #001: Concurrent GET /openapi.json returns HTTP 200",
+      "target": "/openapi.json",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 454.8ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-142",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #002: Concurrent GET /health returns HTTP 200",
+      "target": "/health",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 530.19ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-143",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #003: Concurrent GET /api/v1/live-recording/topics returns HTTP 200",
+      "target": "/api/v1/live-recording/topics",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 911.5ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-144",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #004: Concurrent GET /openapi.json returns HTTP 200",
+      "target": "/openapi.json",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 600.71ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-145",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #005: Concurrent GET /api/v1/live-recording/topics returns HTTP 200",
+      "target": "/api/v1/live-recording/topics",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 2989.84ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-146",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #006: Concurrent GET /openapi.json returns HTTP 200",
+      "target": "/openapi.json",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 1514.81ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-147",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #007: Concurrent GET /api/v1/lab/debate/topics returns HTTP 200",
+      "target": "/api/v1/lab/debate/topics",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 249.71ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-148",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #008: Concurrent GET /api/v1/interview/questions returns HTTP 200",
+      "target": "/api/v1/interview/questions",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 1011.87ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-149",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #009: Concurrent GET /api/v1/group-discussion/topics returns HTTP 200",
+      "target": "/api/v1/group-discussion/topics",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 341.65ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-150",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #010: Concurrent GET /api/v1/languages/capabilities returns HTTP 200",
+      "target": "/api/v1/languages/capabilities",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 377.53ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-151",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #011: Concurrent GET /api/v1/live-recording/topics returns HTTP 200",
+      "target": "/api/v1/live-recording/topics",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 162.51ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-152",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #012: Concurrent GET /api/v1/group-discussion/topics returns HTTP 200",
+      "target": "/api/v1/group-discussion/topics",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 139.7ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-153",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #013: Concurrent GET /api/v1/languages/capabilities returns HTTP 200",
+      "target": "/api/v1/languages/capabilities",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 98.75ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-154",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #014: Concurrent GET /openapi.json returns HTTP 200",
+      "target": "/openapi.json",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 146.2ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-155",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #015: Concurrent GET /api/v1/status returns HTTP 200",
+      "target": "/api/v1/status",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 320.43ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-156",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #016: Concurrent GET /openapi.json returns HTTP 200",
+      "target": "/openapi.json",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 101.18ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-157",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #017: Concurrent GET /openapi.json returns HTTP 200",
+      "target": "/openapi.json",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 57.16ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-158",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #018: Concurrent GET /openapi.json returns HTTP 200",
+      "target": "/openapi.json",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 370.81ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-159",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #019: Concurrent GET /health returns HTTP 200",
+      "target": "/health",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 343.4ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-160",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #020: Concurrent GET /health returns HTTP 200",
+      "target": "/health",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 268.57ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-161",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #021: Concurrent GET /health returns HTTP 200",
+      "target": "/health",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 147.59ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-162",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #022: Concurrent GET /api/v1/status returns HTTP 200",
+      "target": "/api/v1/status",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 146.66ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-163",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #023: Concurrent GET /api/v1/interview/questions returns HTTP 200",
+      "target": "/api/v1/interview/questions",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 41.85ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-164",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #024: Concurrent GET /api/v1/lab/debate/topics returns HTTP 200",
+      "target": "/api/v1/lab/debate/topics",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 384.26ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-165",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #025: Concurrent GET /api/v1/lab/debate/topics returns HTTP 200",
+      "target": "/api/v1/lab/debate/topics",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 86.7ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-166",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #026: Concurrent GET /health returns HTTP 200",
+      "target": "/health",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 152.38ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-167",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #027: Concurrent GET /api/v1/lab/debate/topics returns HTTP 200",
+      "target": "/api/v1/lab/debate/topics",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 83.57ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-168",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #028: Concurrent GET /api/v1/group-discussion/topics returns HTTP 200",
+      "target": "/api/v1/group-discussion/topics",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 69.9ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-169",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #029: Concurrent GET /api/v1/lab/debate/topics returns HTTP 200",
+      "target": "/api/v1/lab/debate/topics",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 884.68ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-170",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #030: Concurrent GET /openapi.json returns HTTP 200",
+      "target": "/openapi.json",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 238.16ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-171",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #031: Concurrent GET /health returns HTTP 200",
+      "target": "/health",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 753.36ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-172",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #032: Concurrent GET /api/v1/group-discussion/topics returns HTTP 200",
+      "target": "/api/v1/group-discussion/topics",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 377.37ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-173",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #033: Concurrent GET /api/v1/lab/debate/topics returns HTTP 200",
+      "target": "/api/v1/lab/debate/topics",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 152.07ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-174",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #034: Concurrent GET /health returns HTTP 200",
+      "target": "/health",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 279.12ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-175",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #035: Concurrent GET /api/v1/group-discussion/topics returns HTTP 200",
+      "target": "/api/v1/group-discussion/topics",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 167.37ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-176",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #036: Concurrent GET /api/v1/interview/questions returns HTTP 200",
+      "target": "/api/v1/interview/questions",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 93.33ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-177",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #037: Concurrent GET /api/v1/lab/debate/topics returns HTTP 200",
+      "target": "/api/v1/lab/debate/topics",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 80.8ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-178",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #038: Concurrent GET /api/v1/group-discussion/topics returns HTTP 200",
+      "target": "/api/v1/group-discussion/topics",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 376.35ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-179",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #039: Concurrent GET /health returns HTTP 200",
+      "target": "/health",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 476.65ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-180",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #040: Concurrent GET /health returns HTTP 200",
+      "target": "/health",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 323.09ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-181",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #041: Concurrent GET /health returns HTTP 200",
+      "target": "/health",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 215.65ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-182",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #042: Concurrent GET /api/v1/lab/debate/topics returns HTTP 200",
+      "target": "/api/v1/lab/debate/topics",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 390.75ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-183",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #043: Concurrent GET /api/v1/group-discussion/topics returns HTTP 200",
+      "target": "/api/v1/group-discussion/topics",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 83.66ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-184",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #044: Concurrent GET /api/v1/live-recording/topics returns HTTP 200",
+      "target": "/api/v1/live-recording/topics",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 189.21ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-185",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #045: Concurrent GET /api/v1/group-discussion/topics returns HTTP 200",
+      "target": "/api/v1/group-discussion/topics",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 218.56ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-186",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #046: Concurrent GET /api/v1/live-recording/topics returns HTTP 200",
+      "target": "/api/v1/live-recording/topics",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 387.66ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-187",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #047: Concurrent GET /health returns HTTP 200",
+      "target": "/health",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 339.58ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-188",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #048: Concurrent GET /api/v1/interview/questions returns HTTP 200",
+      "target": "/api/v1/interview/questions",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 262.08ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-189",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #049: Concurrent GET /api/v1/group-discussion/topics returns HTTP 200",
+      "target": "/api/v1/group-discussion/topics",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 264.68ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-190",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #050: Concurrent GET /openapi.json returns HTTP 200",
+      "target": "/openapi.json",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 292.73ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-191",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #051: Concurrent GET /api/v1/interview/questions returns HTTP 200",
+      "target": "/api/v1/interview/questions",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 132.28ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-192",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #052: Concurrent GET /api/v1/interview/questions returns HTTP 200",
+      "target": "/api/v1/interview/questions",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 423.49ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-193",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #053: Concurrent GET /api/v1/interview/questions returns HTTP 200",
+      "target": "/api/v1/interview/questions",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 284.83ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-194",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #054: Concurrent GET /api/v1/interview/questions returns HTTP 200",
+      "target": "/api/v1/interview/questions",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 269.51ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-195",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #055: Concurrent GET /api/v1/interview/questions returns HTTP 200",
+      "target": "/api/v1/interview/questions",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 771.66ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-196",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #056: Concurrent GET /api/v1/lab/debate/topics returns HTTP 200",
+      "target": "/api/v1/lab/debate/topics",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 687.3ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-197",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #057: Concurrent GET /api/v1/interview/questions returns HTTP 200",
+      "target": "/api/v1/interview/questions",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 786.41ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-198",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #058: Concurrent GET /api/v1/group-discussion/topics returns HTTP 200",
+      "target": "/api/v1/group-discussion/topics",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 212.15ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-199",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #059: Concurrent GET /api/v1/interview/questions returns HTTP 200",
+      "target": "/api/v1/interview/questions",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 402.01ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-200",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #060: Concurrent GET /health returns HTTP 200",
+      "target": "/health",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 887.03ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-201",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #061: Concurrent GET /health returns HTTP 200",
+      "target": "/health",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 478.39ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-202",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #062: Concurrent GET /api/v1/interview/questions returns HTTP 200",
+      "target": "/api/v1/interview/questions",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 916.57ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-203",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #063: Concurrent GET /api/v1/live-recording/topics returns HTTP 200",
+      "target": "/api/v1/live-recording/topics",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 1001.8ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-204",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #064: Concurrent GET /api/v1/live-recording/topics returns HTTP 200",
+      "target": "/api/v1/live-recording/topics",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 312.38ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-205",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #065: Concurrent GET /api/v1/lab/debate/topics returns HTTP 200",
+      "target": "/api/v1/lab/debate/topics",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 87.24ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-206",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #066: Concurrent GET /openapi.json returns HTTP 200",
+      "target": "/openapi.json",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 870.63ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-207",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #067: Concurrent GET /api/v1/interview/questions returns HTTP 200",
+      "target": "/api/v1/interview/questions",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 84.92ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-208",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #068: Concurrent GET /openapi.json returns HTTP 200",
+      "target": "/openapi.json",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 573.6ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-209",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #069: Concurrent GET /api/v1/lab/debate/topics returns HTTP 200",
+      "target": "/api/v1/lab/debate/topics",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 844.95ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-210",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #070: Concurrent GET /health returns HTTP 200",
+      "target": "/health",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 187.8ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-211",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #071: Concurrent GET /api/v1/group-discussion/topics returns HTTP 200",
+      "target": "/api/v1/group-discussion/topics",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 411.48ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-212",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #072: Concurrent GET /api/v1/lab/debate/topics returns HTTP 200",
+      "target": "/api/v1/lab/debate/topics",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 131.1ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-213",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #073: Concurrent GET /api/v1/interview/questions returns HTTP 200",
+      "target": "/api/v1/interview/questions",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 212.6ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-214",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #074: Concurrent GET /api/v1/status returns HTTP 200",
+      "target": "/api/v1/status",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 68.75ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-215",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #075: Concurrent GET /api/v1/group-discussion/topics returns HTTP 200",
+      "target": "/api/v1/group-discussion/topics",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 317.0ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-216",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #076: Concurrent GET /api/v1/live-recording/topics returns HTTP 200",
+      "target": "/api/v1/live-recording/topics",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 355.76ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-217",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #077: Concurrent GET /api/v1/lab/debate/topics returns HTTP 200",
+      "target": "/api/v1/lab/debate/topics",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 268.31ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-218",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #078: Concurrent GET /openapi.json returns HTTP 200",
+      "target": "/openapi.json",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 110.4ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-219",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #079: Concurrent GET /api/v1/languages/capabilities returns HTTP 200",
+      "target": "/api/v1/languages/capabilities",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 567.92ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-220",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #080: Concurrent GET /api/v1/status returns HTTP 200",
+      "target": "/api/v1/status",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 101.34ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-221",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #081: Concurrent GET /api/v1/live-recording/topics returns HTTP 200",
+      "target": "/api/v1/live-recording/topics",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 123.0ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-222",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #082: Concurrent GET /api/v1/live-recording/topics returns HTTP 200",
+      "target": "/api/v1/live-recording/topics",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 177.56ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-223",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #083: Concurrent GET /api/v1/status returns HTTP 200",
+      "target": "/api/v1/status",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 89.32ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-224",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #084: Concurrent GET /openapi.json returns HTTP 200",
+      "target": "/openapi.json",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 224.92ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-225",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #085: Concurrent GET /api/v1/group-discussion/topics returns HTTP 200",
+      "target": "/api/v1/group-discussion/topics",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 251.23ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-226",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #086: Concurrent GET /api/v1/interview/questions returns HTTP 200",
+      "target": "/api/v1/interview/questions",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 59.8ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-227",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #087: Concurrent GET /api/v1/group-discussion/topics returns HTTP 200",
+      "target": "/api/v1/group-discussion/topics",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 143.92ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-228",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #088: Concurrent GET /api/v1/status returns HTTP 200",
+      "target": "/api/v1/status",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 103.09ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-229",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #089: Concurrent GET /api/v1/live-recording/topics returns HTTP 200",
+      "target": "/api/v1/live-recording/topics",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 1041.78ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-230",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #090: Concurrent GET /api/v1/interview/questions returns HTTP 200",
+      "target": "/api/v1/interview/questions",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 108.08ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-231",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #091: Concurrent GET /api/v1/interview/questions returns HTTP 200",
+      "target": "/api/v1/interview/questions",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 393.02ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-232",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #092: Concurrent GET /api/v1/group-discussion/topics returns HTTP 200",
+      "target": "/api/v1/group-discussion/topics",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 128.43ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-233",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #093: Concurrent GET /api/v1/status returns HTTP 200",
+      "target": "/api/v1/status",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 959.14ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-234",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #094: Concurrent GET /api/v1/group-discussion/topics returns HTTP 200",
+      "target": "/api/v1/group-discussion/topics",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 915.35ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-235",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #095: Concurrent GET /api/v1/interview/questions returns HTTP 200",
+      "target": "/api/v1/interview/questions",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 283.45ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-236",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #096: Concurrent GET /health returns HTTP 200",
+      "target": "/health",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 573.01ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-237",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #097: Concurrent GET /api/v1/live-recording/topics returns HTTP 200",
+      "target": "/api/v1/live-recording/topics",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 783.69ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-238",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #098: Concurrent GET /health returns HTTP 200",
+      "target": "/health",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 62.9ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-239",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #099: Concurrent GET /api/v1/lab/debate/topics returns HTTP 200",
+      "target": "/api/v1/lab/debate/topics",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 348.39ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-240",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #100: Concurrent GET /api/v1/group-discussion/topics returns HTTP 200",
+      "target": "/api/v1/group-discussion/topics",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 327.77ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-241",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #101: Concurrent GET /api/v1/languages/capabilities returns HTTP 200",
+      "target": "/api/v1/languages/capabilities",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 501.52ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-242",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #102: Concurrent GET /openapi.json returns HTTP 200",
+      "target": "/openapi.json",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 43.23ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-243",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #103: Concurrent GET /health returns HTTP 200",
+      "target": "/health",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 1496.0ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-244",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #104: Concurrent GET /api/v1/lab/debate/topics returns HTTP 200",
+      "target": "/api/v1/lab/debate/topics",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 83.89ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-245",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #105: Concurrent GET /api/v1/live-recording/topics returns HTTP 200",
+      "target": "/api/v1/live-recording/topics",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 196.13ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-246",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #106: Concurrent GET /api/v1/languages/capabilities returns HTTP 200",
+      "target": "/api/v1/languages/capabilities",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 141.88ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-247",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #107: Concurrent GET /health returns HTTP 200",
+      "target": "/health",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 608.33ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-248",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #108: Concurrent GET /api/v1/status returns HTTP 200",
+      "target": "/api/v1/status",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 101.07ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-249",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #109: Concurrent GET /api/v1/group-discussion/topics returns HTTP 200",
+      "target": "/api/v1/group-discussion/topics",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 120.39ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-250",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #110: Concurrent GET /api/v1/live-recording/topics returns HTTP 200",
+      "target": "/api/v1/live-recording/topics",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 268.62ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-251",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #111: Concurrent GET /health returns HTTP 200",
+      "target": "/health",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 368.05ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-252",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #112: Concurrent GET /api/v1/status returns HTTP 200",
+      "target": "/api/v1/status",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 62.25ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-253",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #113: Concurrent GET /api/v1/group-discussion/topics returns HTTP 200",
+      "target": "/api/v1/group-discussion/topics",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 198.36ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-254",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #114: Concurrent GET /openapi.json returns HTTP 200",
+      "target": "/openapi.json",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 342.19ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-255",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #115: Concurrent GET /api/v1/interview/questions returns HTTP 200",
+      "target": "/api/v1/interview/questions",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 506.77ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-256",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #116: Concurrent GET /openapi.json returns HTTP 200",
+      "target": "/openapi.json",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 241.91ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-257",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #117: Concurrent GET /openapi.json returns HTTP 200",
+      "target": "/openapi.json",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 1288.78ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-258",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #118: Concurrent GET /health returns HTTP 200",
+      "target": "/health",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 104.98ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-259",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #119: Concurrent GET /api/v1/live-recording/topics returns HTTP 200",
+      "target": "/api/v1/live-recording/topics",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 333.9ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-260",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #120: Concurrent GET /api/v1/status returns HTTP 200",
+      "target": "/api/v1/status",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 90.4ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-261",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #121: Concurrent GET /openapi.json returns HTTP 200",
+      "target": "/openapi.json",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 430.38ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-262",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #122: Concurrent GET /api/v1/group-discussion/topics returns HTTP 200",
+      "target": "/api/v1/group-discussion/topics",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 166.4ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-263",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #123: Concurrent GET /api/v1/languages/capabilities returns HTTP 200",
+      "target": "/api/v1/languages/capabilities",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 731.89ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-264",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #124: Concurrent GET /api/v1/lab/debate/topics returns HTTP 200",
+      "target": "/api/v1/lab/debate/topics",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 581.15ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-265",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #125: Concurrent GET /api/v1/group-discussion/topics returns HTTP 200",
+      "target": "/api/v1/group-discussion/topics",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 664.93ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-266",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #126: Concurrent GET /api/v1/languages/capabilities returns HTTP 200",
+      "target": "/api/v1/languages/capabilities",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 235.31ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-267",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #127: Concurrent GET /api/v1/lab/debate/topics returns HTTP 200",
+      "target": "/api/v1/lab/debate/topics",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 583.91ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-268",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #128: Concurrent GET /api/v1/group-discussion/topics returns HTTP 200",
+      "target": "/api/v1/group-discussion/topics",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 55.84ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-269",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #129: Concurrent GET /api/v1/languages/capabilities returns HTTP 200",
+      "target": "/api/v1/languages/capabilities",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 216.62ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-270",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #130: Concurrent GET /api/v1/live-recording/topics returns HTTP 200",
+      "target": "/api/v1/live-recording/topics",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 660.57ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-271",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #131: Concurrent GET /api/v1/lab/debate/topics returns HTTP 200",
+      "target": "/api/v1/lab/debate/topics",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 696.88ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-272",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #132: Concurrent GET /api/v1/lab/debate/topics returns HTTP 200",
+      "target": "/api/v1/lab/debate/topics",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 148.0ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-273",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #133: Concurrent GET /api/v1/languages/capabilities returns HTTP 200",
+      "target": "/api/v1/languages/capabilities",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 120.56ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-274",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #134: Concurrent GET /api/v1/interview/questions returns HTTP 200",
+      "target": "/api/v1/interview/questions",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 489.44ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-275",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #135: Concurrent GET /api/v1/languages/capabilities returns HTTP 200",
+      "target": "/api/v1/languages/capabilities",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 90.59ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-276",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #136: Concurrent GET /api/v1/live-recording/topics returns HTTP 200",
+      "target": "/api/v1/live-recording/topics",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 93.32ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-277",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #137: Concurrent GET /api/v1/status returns HTTP 200",
+      "target": "/api/v1/status",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 155.66ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-278",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #138: Concurrent GET /api/v1/languages/capabilities returns HTTP 200",
+      "target": "/api/v1/languages/capabilities",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 145.02ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-279",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #139: Concurrent GET /api/v1/lab/debate/topics returns HTTP 200",
+      "target": "/api/v1/lab/debate/topics",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 372.65ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-280",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #140: Concurrent GET /api/v1/lab/debate/topics returns HTTP 200",
+      "target": "/api/v1/lab/debate/topics",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 228.7ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-281",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #141: Concurrent GET /api/v1/interview/questions returns HTTP 200",
+      "target": "/api/v1/interview/questions",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 215.25ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-282",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #142: Concurrent GET /api/v1/interview/questions returns HTTP 200",
+      "target": "/api/v1/interview/questions",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 987.02ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-283",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #143: Concurrent GET /api/v1/status returns HTTP 200",
+      "target": "/api/v1/status",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 141.8ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-284",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #144: Concurrent GET /openapi.json returns HTTP 200",
+      "target": "/openapi.json",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 181.42ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-285",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #145: Concurrent GET /openapi.json returns HTTP 200",
+      "target": "/openapi.json",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 132.97ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-286",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #146: Concurrent GET /api/v1/group-discussion/topics returns HTTP 200",
+      "target": "/api/v1/group-discussion/topics",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 68.42ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-287",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #147: Concurrent GET /openapi.json returns HTTP 200",
+      "target": "/openapi.json",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 554.29ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-288",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #148: Concurrent GET /api/v1/status returns HTTP 200",
+      "target": "/api/v1/status",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 34.32ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-289",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #149: Concurrent GET /health returns HTTP 200",
+      "target": "/health",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 240.03ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-290",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #150: Concurrent GET /api/v1/status returns HTTP 200",
+      "target": "/api/v1/status",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 237.38ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-291",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #151: Concurrent GET /api/v1/group-discussion/topics returns HTTP 200",
+      "target": "/api/v1/group-discussion/topics",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 76.53ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-292",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #152: Concurrent GET /api/v1/languages/capabilities returns HTTP 200",
+      "target": "/api/v1/languages/capabilities",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 180.32ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-293",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #153: Concurrent GET /api/v1/live-recording/topics returns HTTP 200",
+      "target": "/api/v1/live-recording/topics",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 209.76ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-294",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #154: Concurrent GET /openapi.json returns HTTP 200",
+      "target": "/openapi.json",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 379.12ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-295",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #155: Concurrent GET /api/v1/interview/questions returns HTTP 200",
+      "target": "/api/v1/interview/questions",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 156.66ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-296",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #156: Concurrent GET /api/v1/languages/capabilities returns HTTP 200",
+      "target": "/api/v1/languages/capabilities",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 130.92ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-297",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #157: Concurrent GET /api/v1/interview/questions returns HTTP 200",
+      "target": "/api/v1/interview/questions",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 586.62ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-298",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #158: Concurrent GET /health returns HTTP 200",
+      "target": "/health",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 191.17ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-299",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #159: Concurrent GET /api/v1/status returns HTTP 200",
+      "target": "/api/v1/status",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 85.2ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-300",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #160: Concurrent GET /api/v1/languages/capabilities returns HTTP 200",
+      "target": "/api/v1/languages/capabilities",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 340.39ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-301",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #161: Concurrent GET /api/v1/status returns HTTP 200",
+      "target": "/api/v1/status",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 128.1ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-302",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #162: Concurrent GET /openapi.json returns HTTP 200",
+      "target": "/openapi.json",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 1273.25ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-303",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #163: Concurrent GET /api/v1/live-recording/topics returns HTTP 200",
+      "target": "/api/v1/live-recording/topics",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 255.57ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-304",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #164: Concurrent GET /api/v1/live-recording/topics returns HTTP 200",
+      "target": "/api/v1/live-recording/topics",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 848.24ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-305",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #165: Concurrent GET /api/v1/status returns HTTP 200",
+      "target": "/api/v1/status",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 323.75ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-306",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #166: Concurrent GET /api/v1/interview/questions returns HTTP 200",
+      "target": "/api/v1/interview/questions",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 583.08ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-307",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #167: Concurrent GET /health returns HTTP 200",
+      "target": "/health",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 397.75ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-308",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #168: Concurrent GET /api/v1/status returns HTTP 200",
+      "target": "/api/v1/status",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 301.35ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-309",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #169: Concurrent GET /api/v1/group-discussion/topics returns HTTP 200",
+      "target": "/api/v1/group-discussion/topics",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 131.51ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-310",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #170: Concurrent GET /api/v1/languages/capabilities returns HTTP 200",
+      "target": "/api/v1/languages/capabilities",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 1370.51ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-311",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #171: Concurrent GET /api/v1/languages/capabilities returns HTTP 200",
+      "target": "/api/v1/languages/capabilities",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 234.94ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-312",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #172: Concurrent GET /api/v1/lab/debate/topics returns HTTP 200",
+      "target": "/api/v1/lab/debate/topics",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 87.01ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-313",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #173: Concurrent GET /api/v1/interview/questions returns HTTP 200",
+      "target": "/api/v1/interview/questions",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 762.14ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-314",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #174: Concurrent GET /api/v1/group-discussion/topics returns HTTP 200",
+      "target": "/api/v1/group-discussion/topics",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 139.74ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-315",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #175: Concurrent GET /api/v1/live-recording/topics returns HTTP 200",
+      "target": "/api/v1/live-recording/topics",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 191.94ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-316",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #176: Concurrent GET /api/v1/group-discussion/topics returns HTTP 200",
+      "target": "/api/v1/group-discussion/topics",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 201.85ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-317",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #177: Concurrent GET /api/v1/interview/questions returns HTTP 200",
+      "target": "/api/v1/interview/questions",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 435.43ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-318",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #178: Concurrent GET /health returns HTTP 200",
+      "target": "/health",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 680.9ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-319",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #179: Concurrent GET /api/v1/interview/questions returns HTTP 200",
+      "target": "/api/v1/interview/questions",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 342.9ms",
+      "status": "PASS"
+    },
+    {
+      "id": "LD-320",
+      "category": "Concurrent Request Sample",
+      "title": "Sample #180: Concurrent GET /api/v1/interview/questions returns HTTP 200",
+      "target": "/api/v1/interview/questions",
+      "expected": "HTTP 200 & latency < 10000ms",
+      "actual": "HTTP 200 in 372.3ms",
+      "status": "PASS"
+    }
+  ],
+  "test_summary": {
+    "total": 320,
+    "passed": 320,
+    "failed": 0,
+    "pass_rate": 100.0
+  }
 }

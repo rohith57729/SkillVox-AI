@@ -1,7 +1,31 @@
 import base64
 from pathlib import Path
 from typing import Any
+from fastapi import HTTPException, UploadFile, status
 import httpx
+
+MAX_AUDIO_BYTES = 15 * 1024 * 1024  # 15 MB upload ceiling
+
+
+async def read_upload_with_limit(
+    upload: UploadFile,
+    max_bytes: int = MAX_AUDIO_BYTES,
+) -> bytes:
+    """Read an uploaded audio file in chunks and reject payloads exceeding max_bytes."""
+    chunks: list[bytes] = []
+    total = 0
+    while True:
+        chunk = await upload.read(1024 * 1024)
+        if not chunk:
+            break
+        total += len(chunk)
+        if total > max_bytes:
+            raise HTTPException(
+                status_code=status.HTTP_413_CONTENT_TOO_LARGE,
+                detail=f"Audio upload exceeds maximum allowed size ({max_bytes // (1024 * 1024)} MB).",
+            )
+        chunks.append(chunk)
+    return b"".join(chunks)
 
 from app.core.config import settings
 from app.models.schemas import TranscriptionResponse
