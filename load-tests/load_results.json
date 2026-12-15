@@ -1,0 +1,107 @@
+{
+  "executed_at": "2026-12-15T10:13:55.415610+00:00",
+  "target_url": "http://127.0.0.1:8000",
+  "virtual_users": 100,
+  "duration_seconds": 60.4,
+  "total_requests": 10514,
+  "successful_requests": 10514,
+  "failed_requests": 0,
+  "error_rate_pct": 0.0,
+  "rps": 174.08,
+  "avg_ms": 510.32,
+  "min_ms": 36.03,
+  "p50_ms": 365.21,
+  "p95_ms": 1405.88,
+  "p99_ms": 2288.29,
+  "max_ms": 5605.35,
+  "endpoints": [
+    {
+      "endpoint": "/health",
+      "requests": 1314,
+      "passed": 1314,
+      "failed": 0,
+      "rps": 21.76,
+      "avg_ms": 478.89,
+      "min_ms": 36.03,
+      "p95_ms": 1269.39,
+      "max_ms": 4382.41
+    },
+    {
+      "endpoint": "/api/v1/status",
+      "requests": 1314,
+      "passed": 1314,
+      "failed": 0,
+      "rps": 21.76,
+      "avg_ms": 507.14,
+      "min_ms": 39.61,
+      "p95_ms": 1339.06,
+      "max_ms": 3453.99
+    },
+    {
+      "endpoint": "/api/v1/interview/questions",
+      "requests": 1316,
+      "passed": 1316,
+      "failed": 0,
+      "rps": 21.79,
+      "avg_ms": 512.96,
+      "min_ms": 38.77,
+      "p95_ms": 1440.69,
+      "max_ms": 5605.35
+    },
+    {
+      "endpoint": "/api/v1/live-recording/topics",
+      "requests": 1316,
+      "passed": 1316,
+      "failed": 0,
+      "rps": 21.79,
+      "avg_ms": 529.58,
+      "min_ms": 40.16,
+      "p95_ms": 1487.19,
+      "max_ms": 4815.45
+    },
+    {
+      "endpoint": "/api/v1/languages/capabilities",
+      "requests": 1312,
+      "passed": 1312,
+      "failed": 0,
+      "rps": 21.72,
+      "avg_ms": 515.28,
+      "min_ms": 41.26,
+      "p95_ms": 1485.23,
+      "max_ms": 3648.02
+    },
+    {
+      "endpoint": "/api/v1/group-discussion/topics",
+      "requests": 1314,
+      "passed": 1314,
+      "failed": 0,
+      "rps": 21.76,
+      "avg_ms": 511.49,
+      "min_ms": 36.73,
+      "p95_ms": 1382.71,
+      "max_ms": 5219.41
+    },
+    {
+      "endpoint": "/api/v1/lab/debate/topics",
+      "requests": 1314,
+      "passed": 1314,
+      "failed": 0,
+      "rps": 21.76,
+      "avg_ms": 507.97,
+      "min_ms": 38.98,
+      "p95_ms": 1359.66,
+      "max_ms": 5570.63
+    },
+    {
+      "endpoint": "/openapi.json",
+      "requests": 1314,
+      "passed": 1314,
+      "failed": 0,
+      "rps": 21.76,
+      "avg_ms": 519.21,
+      "min_ms": 47.83,
+      "p95_ms": 1459.99,
+      "max_ms": 5314.0
+    }
+  ]
+}

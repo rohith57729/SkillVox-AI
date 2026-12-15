@@ -1,0 +1,1112 @@
+{
+  "generated_at": "2026-12-15T10:09:30.268149+00:00",
+  "security_score": 69,
+  "severity_counts": {
+    "Critical": 0,
+    "High": 0,
+    "Medium": 5,
+    "Low": 3
+  },
+  "findings": [
+    {
+      "id": "SEC-001",
+      "severity": "Medium",
+      "vulnerability_type": "Overly Permissive CORS Policy",
+      "file_path": "backend/app/main.py:21-27",
+      "endpoint": "All routes (*)",
+      "description": "CORSMiddleware sets allow_methods=['*'] and allow_headers=['*'] alongside allow_credentials=True.",
+      "exploitation_scenario": "Permits unnecessary HTTP methods and custom headers across allowed origins.",
+      "impact": "Broadens cross-origin attack surface if an allowed origin ever hosts untrusted scripts.",
+      "recommended_fix": "Explicitly restrict allow_methods to ['GET','POST','PUT','PATCH','DELETE','OPTIONS'] and allow_headers to ['Authorization','Content-Type']."
+    },
+    {
+      "id": "SEC-002",
+      "severity": "Medium",
+      "vulnerability_type": "Missing HTTP Security Headers",
+      "file_path": "backend/app/main.py:15-37",
+      "endpoint": "All routes (*)",
+      "description": "FastAPI application does not inject baseline security response headers (X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Cache-Control).",
+      "exploitation_scenario": "Browsers or reverse proxies receive responses without explicit clickjacking or MIME-sniffing protections.",
+      "impact": "Defense-in-depth gap for browser-rendered responses and error pages.",
+      "recommended_fix": "Add a Starlette HTTP middleware setting X-Content-Type-Options: nosniff, X-Frame-Options: DENY, and Referrer-Policy: strict-origin-when-cross-origin."
+    },
+    {
+      "id": "SEC-003",
+      "severity": "Medium",
+      "vulnerability_type": "Missing API Rate Limiting",
+      "file_path": "backend/app/main.py:15-37",
+      "endpoint": "/api/v1/*",
+      "description": "No per-IP or per-UID rate limiting middleware is configured on AI analysis, speech transcription, or auth-protected endpoints.",
+      "exploitation_scenario": "An authenticated client or automated caller could flood expensive Gemini/Whisper API endpoints in rapid loops.",
+      "impact": "API quota exhaustion, elevated LLM billing, and degraded availability for other learners.",
+      "recommended_fix": "Add slowapi or Redis/in-memory token-bucket rate limiting keyed by verified UID (e.g., 30 req/min on AI endpoints) and IP (e.g., 120 req/min global)."
+    },
+    {
+      "id": "SEC-004",
+      "severity": "Medium",
+      "vulnerability_type": "Unbounded Audio File Upload Read",
+      "file_path": "backend/app/api/routes/speech.py:21,38",
+      "endpoint": "/api/v1/speech/transcribe, /api/v1/speech/pronunciation",
+      "description": "Multipart UploadFile audio is read completely into memory via await audio.read() without enforcing a maximum byte limit or magic-byte check.",
+      "exploitation_scenario": "A user uploading an oversized file could consume server RAM before downstream rejection.",
+      "impact": "Memory pressure or worker OOM under large or concurrent uploads.",
+      "recommended_fix": "Stream-check uploaded audio chunks against a MAX_AUDIO_BYTES cap (e.g., 15 MB) and validate audio container headers before buffering."
+    },
+    {
+      "id": "SEC-005",
+      "severity": "Medium",
+      "vulnerability_type": "Unbounded Live Recording Upload Size",
+      "file_path": "backend/app/api/routes/live_recording.py:68",
+      "endpoint": "/api/v1/live-recording/analyze",
+      "description": "Optional multipart audio in /api/v1/live-recording/analyze reads full upload into memory without an explicit size limit.",
+      "exploitation_scenario": "Large multipart payloads allocate unbounded memory per request.",
+      "impact": "Worker memory exhaustion risk when uploading oversized media.",
+      "recommended_fix": "Enforce MAX_AUDIO_BYTES (e.g., 15 MB) using chunked reads with HTTP 413 Payload Too Large."
+    },
+    {
+      "id": "SEC-006",
+      "severity": "Low",
+      "vulnerability_type": "Verbose Auth Exception Leakage",
+      "file_path": "backend/app/core/firebase_admin.py:99",
+      "endpoint": "All authenticated routes",
+      "description": "HTTP 401 response includes raw Python exception details ({exc}) from Firebase JWT verification.",
+      "exploitation_scenario": "Probing malformed tokens returns internal parser/library wording.",
+      "impact": "Minor information disclosure aiding token-parser fingerprinting.",
+      "recommended_fix": "Log internal exception server-side and return a generic 'Invalid or expired authentication token.' HTTP 401 message."
+    },
+    {
+      "id": "SEC-007",
+      "severity": "Low",
+      "vulnerability_type": "Non-Transactional Progress Rolling Average",
+      "file_path": "backend/app/core/firebase_admin.py:160-191",
+      "endpoint": "/api/v1/analysis/*, /api/v1/live-recording/analyze",
+      "description": "Completed session counters and rolling score averages use read-then-set outside a Firestore transaction.",
+      "exploitation_scenario": "Two simultaneous practice submissions from Web and Android could overwrite each other's rolling score increment.",
+      "impact": "Lost update race condition on completedSessions and rolling averages.",
+      "recommended_fix": "Wrap progress document updates inside @firestore.transactional to guarantee atomic read-modify-write."
+    },
+    {
+      "id": "SEC-008",
+      "severity": "Low",
+      "vulnerability_type": "OpenAPI/Swagger Docs Always Enabled",
+      "file_path": "backend/app/main.py:15-19",
+      "endpoint": "/docs, /redoc, /openapi.json",
+      "description": "Interactive Swagger UI and OpenAPI schema remain enabled regardless of APP_ENV.",
+      "exploitation_scenario": "Exposes complete API route structure in production deployments.",
+      "impact": "Low-risk reconnaissance exposure of endpoint schemas.",
+      "recommended_fix": "Set docs_url=None, redoc_url=None, openapi_url=None when settings.app_env == 'production'."
+    }
+  ],
+  "endpoints": [
+    {
+      "endpoint": "/api/v1/weakness/me",
+      "method": "GET",
+      "auth_required": "Yes (Firebase Bearer JWT)",
+      "expected_roles": "Authenticated Learner (own UID)",
+      "controller_file": "backend/app/api/routes/advanced.py:62"
+    },
+    {
+      "endpoint": "/api/v1/weakness/analyze",
+      "method": "POST",
+      "auth_required": "Yes (Firebase Bearer JWT)",
+      "expected_roles": "Authenticated Learner (own UID)",
+      "controller_file": "backend/app/api/routes/advanced.py:74"
+    },
+    {
+      "endpoint": "/api/v1/resume-interview/prepare",
+      "method": "POST",
+      "auth_required": "Yes (Firebase Bearer JWT)",
+      "expected_roles": "Authenticated Learner (own UID)",
+      "controller_file": "backend/app/api/routes/advanced.py:82"
+    },
+    {
+      "endpoint": "/api/v1/resume-interview/evaluate",
+      "method": "POST",
+      "auth_required": "Yes (Firebase Bearer JWT)",
+      "expected_roles": "Authenticated Learner (own UID)",
+      "controller_file": "backend/app/api/routes/advanced.py:96"
+    },
+    {
+      "endpoint": "/api/v1/resume-interview/history",
+      "method": "GET",
+      "auth_required": "Yes (Firebase Bearer JWT)",
+      "expected_roles": "Authenticated Learner (own UID)",
+      "controller_file": "backend/app/api/routes/advanced.py:110"
+    },
+    {
+      "endpoint": "/api/v1/group-discussion/topics",
+      "method": "GET",
+      "auth_required": "No (Public)",
+      "expected_roles": "Public / Unauthenticated",
+      "controller_file": "backend/app/api/routes/advanced.py:118"
+    },
+    {
+      "endpoint": "/api/v1/group-discussion/start",
+      "method": "POST",
+      "auth_required": "Yes (Firebase Bearer JWT)",
+      "expected_roles": "Authenticated Learner (own UID)",
+      "controller_file": "backend/app/api/routes/advanced.py:123"
+    },
+    {
+      "endpoint": "/api/v1/group-discussion/respond",
+      "method": "POST",
+      "auth_required": "Yes (Firebase Bearer JWT)",
+      "expected_roles": "Authenticated Learner (own UID)",
+      "controller_file": "backend/app/api/routes/advanced.py:134"
+    },
+    {
+      "endpoint": "/api/v1/group-discussion/evaluate",
+      "method": "POST",
+      "auth_required": "Yes (Firebase Bearer JWT)",
+      "expected_roles": "Authenticated Learner (own UID)",
+      "controller_file": "backend/app/api/routes/advanced.py:147"
+    },
+    {
+      "endpoint": "/api/v1/group-discussion/history",
+      "method": "GET",
+      "auth_required": "Yes (Firebase Bearer JWT)",
+      "expected_roles": "Authenticated Learner (own UID)",
+      "controller_file": "backend/app/api/routes/advanced.py:160"
+    },
+    {
+      "endpoint": "/api/v1/comparison/me",
+      "method": "GET",
+      "auth_required": "Yes (Firebase Bearer JWT)",
+      "expected_roles": "Authenticated Learner (own UID)",
+      "controller_file": "backend/app/api/routes/advanced.py:168"
+    },
+    {
+      "endpoint": "/api/v1/challenges/daily",
+      "method": "GET",
+      "auth_required": "Yes (Firebase Bearer JWT)",
+      "expected_roles": "Authenticated Learner (own UID)",
+      "controller_file": "backend/app/api/routes/advanced.py:184"
+    },
+    {
+      "endpoint": "/api/v1/challenges/complete",
+      "method": "POST",
+      "auth_required": "Yes (Firebase Bearer JWT)",
+      "expected_roles": "Authenticated Learner (own UID)",
+      "controller_file": "backend/app/api/routes/advanced.py:192"
+    },
+    {
+      "endpoint": "/api/v1/star/analyze",
+      "method": "POST",
+      "auth_required": "Yes (Firebase Bearer JWT)",
+      "expected_roles": "Authenticated Learner (own UID)",
+      "controller_file": "backend/app/api/routes/advanced.py:208"
+    },
+    {
+      "endpoint": "/api/v1/star/history",
+      "method": "GET",
+      "auth_required": "Yes (Firebase Bearer JWT)",
+      "expected_roles": "Authenticated Learner (own UID)",
+      "controller_file": "backend/app/api/routes/advanced.py:221"
+    },
+    {
+      "endpoint": "/api/v1/regional/translate",
+      "method": "POST",
+      "auth_required": "Yes (Firebase Bearer JWT)",
+      "expected_roles": "Authenticated Learner (own UID)",
+      "controller_file": "backend/app/api/routes/advanced.py:229"
+    },
+    {
+      "endpoint": "/api/v1/regional/evaluate-speech",
+      "method": "POST",
+      "auth_required": "Yes (Firebase Bearer JWT)",
+      "expected_roles": "Authenticated Learner (own UID)",
+      "controller_file": "backend/app/api/routes/advanced.py:241"
+    },
+    {
+      "endpoint": "/api/v1/regional/history",
+      "method": "GET",
+      "auth_required": "Yes (Firebase Bearer JWT)",
+      "expected_roles": "Authenticated Learner (own UID)",
+      "controller_file": "backend/app/api/routes/advanced.py:260"
+    },
+    {
+      "endpoint": "/api/v1/analysis/grammar",
+      "method": "POST",
+      "auth_required": "Yes (Firebase Bearer JWT)",
+      "expected_roles": "Authenticated Learner (own UID)",
+      "controller_file": "backend/app/api/routes/analysis.py:31"
+    },
+    {
+      "endpoint": "/api/v1/analysis/communication",
+      "method": "POST",
+      "auth_required": "Yes (Firebase Bearer JWT)",
+      "expected_roles": "Authenticated Learner (own UID)",
+      "controller_file": "backend/app/api/routes/analysis.py:66"
+    },
+    {
+      "endpoint": "/api/v1/interview/questions",
+      "method": "GET",
+      "auth_required": "No (Public)",
+      "expected_roles": "Public / Unauthenticated",
+      "controller_file": "backend/app/api/routes/interview.py:23"
+    },
+    {
+      "endpoint": "/api/v1/interview/evaluate",
+      "method": "POST",
+      "auth_required": "Yes (Firebase Bearer JWT)",
+      "expected_roles": "Authenticated Learner (own UID)",
+      "controller_file": "backend/app/api/routes/interview.py:34"
+    },
+    {
+      "endpoint": "/api/v1/lab/debate/topics",
+      "method": "GET",
+      "auth_required": "No (Public)",
+      "expected_roles": "Public / Unauthenticated",
+      "controller_file": "backend/app/api/routes/lab.py:52"
+    },
+    {
+      "endpoint": "/api/v1/lab/debate/start",
+      "method": "POST",
+      "auth_required": "Yes (Firebase Bearer JWT)",
+      "expected_roles": "Authenticated Learner (own UID)",
+      "controller_file": "backend/app/api/routes/lab.py:57"
+    },
+    {
+      "endpoint": "/api/v1/lab/debate/turn",
+      "method": "POST",
+      "auth_required": "Yes (Firebase Bearer JWT)",
+      "expected_roles": "Authenticated Learner (own UID)",
+      "controller_file": "backend/app/api/routes/lab.py:74"
+    },
+    {
+      "endpoint": "/api/v1/lab/debate/evaluate",
+      "method": "POST",
+      "auth_required": "Yes (Firebase Bearer JWT)",
+      "expected_roles": "Authenticated Learner (own UID)",
+      "controller_file": "backend/app/api/routes/lab.py:88"
+    },
+    {
+      "endpoint": "/api/v1/lab/impromptu/topic",
+      "method": "GET",
+      "auth_required": "Yes (Firebase Bearer JWT)",
+      "expected_roles": "Authenticated Learner (own UID)",
+      "controller_file": "backend/app/api/routes/lab.py:102"
+    },
+    {
+      "endpoint": "/api/v1/lab/impromptu/evaluate",
+      "method": "POST",
+      "auth_required": "Yes (Firebase Bearer JWT)",
+      "expected_roles": "Authenticated Learner (own UID)",
+      "controller_file": "backend/app/api/routes/lab.py:109"
+    },
+    {
+      "endpoint": "/api/v1/lab/listening/generate",
+      "method": "POST",
+      "auth_required": "Yes (Firebase Bearer JWT)",
+      "expected_roles": "Authenticated Learner (own UID)",
+      "controller_file": "backend/app/api/routes/lab.py:123"
+    },
+    {
+      "endpoint": "/api/v1/lab/listening/evaluate",
+      "method": "POST",
+      "auth_required": "Yes (Firebase Bearer JWT)",
+      "expected_roles": "Authenticated Learner (own UID)",
+      "controller_file": "backend/app/api/routes/lab.py:131"
+    },
+    {
+      "endpoint": "/api/v1/lab/viva/turn",
+      "method": "POST",
+      "auth_required": "Yes (Firebase Bearer JWT)",
+      "expected_roles": "Authenticated Learner (own UID)",
+      "controller_file": "backend/app/api/routes/lab.py:147"
+    },
+    {
+      "endpoint": "/api/v1/lab/viva/evaluate",
+      "method": "POST",
+      "auth_required": "Yes (Firebase Bearer JWT)",
+      "expected_roles": "Authenticated Learner (own UID)",
+      "controller_file": "backend/app/api/routes/lab.py:161"
+    },
+    {
+      "endpoint": "/api/v1/lab/digital-twin",
+      "method": "GET",
+      "auth_required": "Yes (Firebase Bearer JWT)",
+      "expected_roles": "Authenticated Learner (own UID)",
+      "controller_file": "backend/app/api/routes/lab.py:175"
+    },
+    {
+      "endpoint": "/api/v1/lab/salary/turn",
+      "method": "POST",
+      "auth_required": "Yes (Firebase Bearer JWT)",
+      "expected_roles": "Authenticated Learner (own UID)",
+      "controller_file": "backend/app/api/routes/lab.py:188"
+    },
+    {
+      "endpoint": "/api/v1/lab/salary/evaluate",
+      "method": "POST",
+      "auth_required": "Yes (Firebase Bearer JWT)",
+      "expected_roles": "Authenticated Learner (own UID)",
+      "controller_file": "backend/app/api/routes/lab.py:203"
+    },
+    {
+      "endpoint": "/api/v1/lab/meeting/start",
+      "method": "POST",
+      "auth_required": "Yes (Firebase Bearer JWT)",
+      "expected_roles": "Authenticated Learner (own UID)",
+      "controller_file": "backend/app/api/routes/lab.py:218"
+    },
+    {
+      "endpoint": "/api/v1/lab/meeting/turn",
+      "method": "POST",
+      "auth_required": "Yes (Firebase Bearer JWT)",
+      "expected_roles": "Authenticated Learner (own UID)",
+      "controller_file": "backend/app/api/routes/lab.py:226"
+    },
+    {
+      "endpoint": "/api/v1/lab/meeting/evaluate",
+      "method": "POST",
+      "auth_required": "Yes (Firebase Bearer JWT)",
+      "expected_roles": "Authenticated Learner (own UID)",
+      "controller_file": "backend/app/api/routes/lab.py:240"
+    },
+    {
+      "endpoint": "/api/v1/lab/reports",
+      "method": "GET",
+      "auth_required": "Yes (Firebase Bearer JWT)",
+      "expected_roles": "Authenticated Learner (own UID)",
+      "controller_file": "backend/app/api/routes/lab.py:253"
+    },
+    {
+      "endpoint": "/api/v1/lab/reports/{report_id}",
+      "method": "DELETE",
+      "auth_required": "Yes (Firebase Bearer JWT)",
+      "expected_roles": "Authenticated Learner (own UID)",
+      "controller_file": "backend/app/api/routes/lab.py:261"
+    },
+    {
+      "endpoint": "/api/v1/live-recording/topics",
+      "method": "GET",
+      "auth_required": "No (Public)",
+      "expected_roles": "Public / Unauthenticated",
+      "controller_file": "backend/app/api/routes/live_recording.py:45"
+    },
+    {
+      "endpoint": "/api/v1/live-recording/analyze",
+      "method": "POST",
+      "auth_required": "Yes (Firebase Bearer JWT)",
+      "expected_roles": "Authenticated Learner (own UID)",
+      "controller_file": "backend/app/api/routes/live_recording.py:51"
+    },
+    {
+      "endpoint": "/api/v1/live-recording/history",
+      "method": "GET",
+      "auth_required": "Yes (Firebase Bearer JWT)",
+      "expected_roles": "Authenticated Learner (own UID)",
+      "controller_file": "backend/app/api/routes/live_recording.py:143"
+    },
+    {
+      "endpoint": "/api/v1/live-recording/{session_id}",
+      "method": "DELETE",
+      "auth_required": "Yes (Firebase Bearer JWT)",
+      "expected_roles": "Authenticated Learner (own UID)",
+      "controller_file": "backend/app/api/routes/live_recording.py:156"
+    },
+    {
+      "endpoint": "/api/v1/languages/capabilities",
+      "method": "GET",
+      "auth_required": "No (Public)",
+      "expected_roles": "Public / Unauthenticated",
+      "controller_file": "backend/app/api/routes/platform.py:57"
+    },
+    {
+      "endpoint": "/api/v1/languages/preferences",
+      "method": "PUT",
+      "auth_required": "Yes (Firebase Bearer JWT)",
+      "expected_roles": "Authenticated Learner (own UID)",
+      "controller_file": "backend/app/api/routes/platform.py:62"
+    },
+    {
+      "endpoint": "/api/v1/languages/tutor",
+      "method": "POST",
+      "auth_required": "Yes (Firebase Bearer JWT)",
+      "expected_roles": "Authenticated Learner (own UID)",
+      "controller_file": "backend/app/api/routes/platform.py:70"
+    },
+    {
+      "endpoint": "/api/v1/analytics/speech",
+      "method": "POST",
+      "auth_required": "Yes (Firebase Bearer JWT)",
+      "expected_roles": "Authenticated Learner (own UID)",
+      "controller_file": "backend/app/api/routes/platform.py:85"
+    },
+    {
+      "endpoint": "/api/v1/recordings",
+      "method": "GET",
+      "auth_required": "Yes (Firebase Bearer JWT)",
+      "expected_roles": "Authenticated Learner (own UID)",
+      "controller_file": "backend/app/api/routes/platform.py:97"
+    },
+    {
+      "endpoint": "/api/v1/recordings/{session_id}",
+      "method": "PATCH",
+      "auth_required": "Yes (Firebase Bearer JWT)",
+      "expected_roles": "Authenticated Learner (own UID)",
+      "controller_file": "backend/app/api/routes/platform.py:118"
+    },
+    {
+      "endpoint": "/api/v1/recordings/{session_id}",
+      "method": "DELETE",
+      "auth_required": "Yes (Firebase Bearer JWT)",
+      "expected_roles": "Authenticated Learner (own UID)",
+      "controller_file": "backend/app/api/routes/platform.py:133"
+    },
+    {
+      "endpoint": "/api/v1/roleplay/personas",
+      "method": "GET",
+      "auth_required": "Yes (Firebase Bearer JWT)",
+      "expected_roles": "Authenticated Learner (own UID)",
+      "controller_file": "backend/app/api/routes/platform.py:148"
+    },
+    {
+      "endpoint": "/api/v1/roleplay/personas",
+      "method": "POST",
+      "auth_required": "Yes (Firebase Bearer JWT)",
+      "expected_roles": "Authenticated Learner (own UID)",
+      "controller_file": "backend/app/api/routes/platform.py:157"
+    },
+    {
+      "endpoint": "/api/v1/roleplay/turn",
+      "method": "POST",
+      "auth_required": "Yes (Firebase Bearer JWT)",
+      "expected_roles": "Authenticated Learner (own UID)",
+      "controller_file": "backend/app/api/routes/platform.py:166"
+    },
+    {
+      "endpoint": "/api/v1/roleplay/evaluate",
+      "method": "POST",
+      "auth_required": "Yes (Firebase Bearer JWT)",
+      "expected_roles": "Authenticated Learner (own UID)",
+      "controller_file": "backend/app/api/routes/platform.py:182"
+    },
+    {
+      "endpoint": "/api/v1/roleplay/presentation-evaluate",
+      "method": "POST",
+      "auth_required": "Yes (Firebase Bearer JWT)",
+      "expected_roles": "Authenticated Learner (own UID)",
+      "controller_file": "backend/app/api/routes/platform.py:197"
+    },
+    {
+      "endpoint": "/api/v1/coach/learning-path",
+      "method": "GET",
+      "auth_required": "Yes (Firebase Bearer JWT)",
+      "expected_roles": "Authenticated Learner (own UID)",
+      "controller_file": "backend/app/api/routes/platform.py:214"
+    },
+    {
+      "endpoint": "/api/v1/elsa/phonetics",
+      "method": "POST",
+      "auth_required": "Yes (Firebase Bearer JWT)",
+      "expected_roles": "Authenticated Learner (own UID)",
+      "controller_file": "backend/app/api/routes/platform.py:222"
+    },
+    {
+      "endpoint": "/api/v1/elsa/vocabulary",
+      "method": "GET",
+      "auth_required": "Yes (Firebase Bearer JWT)",
+      "expected_roles": "Authenticated Learner (own UID)",
+      "controller_file": "backend/app/api/routes/platform.py:234"
+    },
+    {
+      "endpoint": "/api/v1/study-sets",
+      "method": "GET",
+      "auth_required": "Yes (Firebase Bearer JWT)",
+      "expected_roles": "Authenticated Learner (own UID)",
+      "controller_file": "backend/app/api/routes/platform.py:243"
+    },
+    {
+      "endpoint": "/api/v1/study-sets",
+      "method": "POST",
+      "auth_required": "Yes (Firebase Bearer JWT)",
+      "expected_roles": "Authenticated Learner (own UID)",
+      "controller_file": "backend/app/api/routes/platform.py:248"
+    },
+    {
+      "endpoint": "/api/v1/study-sets/{set_id}",
+      "method": "DELETE",
+      "auth_required": "Yes (Firebase Bearer JWT)",
+      "expected_roles": "Authenticated Learner (own UID)",
+      "controller_file": "backend/app/api/routes/platform.py:257"
+    },
+    {
+      "endpoint": "/api/v1/elsa/exam-prompts",
+      "method": "GET",
+      "auth_required": "Yes (Firebase Bearer JWT)",
+      "expected_roles": "Authenticated Learner (own UID)",
+      "controller_file": "backend/app/api/routes/platform.py:271"
+    },
+    {
+      "endpoint": "/api/v1/elsa/exam-evaluate",
+      "method": "POST",
+      "auth_required": "Yes (Firebase Bearer JWT)",
+      "expected_roles": "Authenticated Learner (own UID)",
+      "controller_file": "backend/app/api/routes/platform.py:280"
+    },
+    {
+      "endpoint": "/api/v1/speech/transcribe",
+      "method": "POST",
+      "auth_required": "Yes (Firebase Bearer JWT)",
+      "expected_roles": "Authenticated Learner (own UID)",
+      "controller_file": "backend/app/api/routes/speech.py:15"
+    },
+    {
+      "endpoint": "/api/v1/speech/pronunciation",
+      "method": "POST",
+      "auth_required": "Yes (Firebase Bearer JWT)",
+      "expected_roles": "Authenticated Learner (own UID)",
+      "controller_file": "backend/app/api/routes/speech.py:32"
+    },
+    {
+      "endpoint": "/health",
+      "method": "GET",
+      "auth_required": "No (Public)",
+      "expected_roles": "Public / Unauthenticated",
+      "controller_file": "backend/app/api/routes/system.py:14"
+    },
+    {
+      "endpoint": "/api/v1/status",
+      "method": "GET",
+      "auth_required": "No (Public)",
+      "expected_roles": "Public / Unauthenticated",
+      "controller_file": "backend/app/api/routes/system.py:20"
+    },
+    {
+      "endpoint": "/api/v1/users/me",
+      "method": "GET",
+      "auth_required": "Yes (Firebase Bearer JWT)",
+      "expected_roles": "Authenticated Learner (own UID)",
+      "controller_file": "backend/app/api/routes/user.py:18"
+    },
+    {
+      "endpoint": "/api/v1/users/me",
+      "method": "PUT",
+      "auth_required": "Yes (Firebase Bearer JWT)",
+      "expected_roles": "Authenticated Learner (own UID)",
+      "controller_file": "backend/app/api/routes/user.py:32"
+    },
+    {
+      "endpoint": "/api/v1/users/me/progress",
+      "method": "GET",
+      "auth_required": "Yes (Firebase Bearer JWT)",
+      "expected_roles": "Authenticated Learner (own UID)",
+      "controller_file": "backend/app/api/routes/user.py:44"
+    },
+    {
+      "endpoint": "/api/v1/users/me/sessions",
+      "method": "GET",
+      "auth_required": "Yes (Firebase Bearer JWT)",
+      "expected_roles": "Authenticated Learner (own UID)",
+      "controller_file": "backend/app/api/routes/user.py:61"
+    }
+  ],
+  "dependencies": [
+    {
+      "package": "annotated-doc",
+      "installed_version": "0.0.7",
+      "declared_in_requirements": "Transitive",
+      "risk_status": "Transitive dependency (keep updated)",
+      "severity": "Info"
+    },
+    {
+      "package": "annotated-types",
+      "installed_version": "0.8.0",
+      "declared_in_requirements": "Transitive",
+      "risk_status": "Transitive dependency (keep updated)",
+      "severity": "Info"
+    },
+    {
+      "package": "anyio",
+      "installed_version": "4.16.0",
+      "declared_in_requirements": "Transitive",
+      "risk_status": "Transitive dependency (keep updated)",
+      "severity": "Info"
+    },
+    {
+      "package": "CacheControl",
+      "installed_version": "0.15.0",
+      "declared_in_requirements": "Transitive",
+      "risk_status": "Transitive dependency (keep updated)",
+      "severity": "Info"
+    },
+    {
+      "package": "certifi",
+      "installed_version": "2026.11.20",
+      "declared_in_requirements": "Transitive",
+      "risk_status": "Transitive dependency (keep updated)",
+      "severity": "Info"
+    },
+    {
+      "package": "cffi",
+      "installed_version": "2.1.1",
+      "declared_in_requirements": "Transitive",
+      "risk_status": "Transitive dependency (keep updated)",
+      "severity": "Info"
+    },
+    {
+      "package": "charset-normalizer",
+      "installed_version": "3.5.3",
+      "declared_in_requirements": "Transitive",
+      "risk_status": "Transitive dependency (keep updated)",
+      "severity": "Info"
+    },
+    {
+      "package": "click",
+      "installed_version": "8.5.1",
+      "declared_in_requirements": "Transitive",
+      "risk_status": "Transitive dependency (keep updated)",
+      "severity": "Info"
+    },
+    {
+      "package": "colorama",
+      "installed_version": "0.4.6",
+      "declared_in_requirements": "Transitive",
+      "risk_status": "Transitive dependency (keep updated)",
+      "severity": "Info"
+    },
+    {
+      "package": "cryptography",
+      "installed_version": "51.0.1",
+      "declared_in_requirements": "Transitive",
+      "risk_status": "Transitive dependency (keep updated)",
+      "severity": "Info"
+    },
+    {
+      "package": "fastapi",
+      "installed_version": "0.167.0",
+      "declared_in_requirements": "Direct",
+      "risk_status": "Reviewed - Pin exact == version for reproducible CI builds",
+      "severity": "Info"
+    },
+    {
+      "package": "firebase_admin",
+      "installed_version": "7.8.0",
+      "declared_in_requirements": "Direct",
+      "risk_status": "Reviewed - Pin exact == version for reproducible CI builds",
+      "severity": "Info"
+    },
+    {
+      "package": "google-api-core",
+      "installed_version": "2.46.1",
+      "declared_in_requirements": "Transitive",
+      "risk_status": "Transitive dependency (keep updated)",
+      "severity": "Info"
+    },
+    {
+      "package": "google-auth",
+      "installed_version": "2.63.5",
+      "declared_in_requirements": "Transitive",
+      "risk_status": "Transitive dependency (keep updated)",
+      "severity": "Info"
+    },
+    {
+      "package": "google-cloud-core",
+      "installed_version": "2.9.1",
+      "declared_in_requirements": "Transitive",
+      "risk_status": "Transitive dependency (keep updated)",
+      "severity": "Info"
+    },
+    {
+      "package": "google-cloud-firestore",
+      "installed_version": "2.34.3",
+      "declared_in_requirements": "Transitive",
+      "risk_status": "Transitive dependency (keep updated)",
+      "severity": "Info"
+    },
+    {
+      "package": "google-cloud-storage",
+      "installed_version": "3.18.1",
+      "declared_in_requirements": "Transitive",
+      "risk_status": "Transitive dependency (keep updated)",
+      "severity": "Info"
+    },
+    {
+      "package": "google-crc32c",
+      "installed_version": "1.9.1",
+      "declared_in_requirements": "Transitive",
+      "risk_status": "Transitive dependency (keep updated)",
+      "severity": "Info"
+    },
+    {
+      "package": "google-resumable-media",
+      "installed_version": "2.11.0",
+      "declared_in_requirements": "Transitive",
+      "risk_status": "Transitive dependency (keep updated)",
+      "severity": "Info"
+    },
+    {
+      "package": "googleapis-common-protos",
+      "installed_version": "1.76.0",
+      "declared_in_requirements": "Transitive",
+      "risk_status": "Transitive dependency (keep updated)",
+      "severity": "Info"
+    },
+    {
+      "package": "grpcio",
+      "installed_version": "1.86.0",
+      "declared_in_requirements": "Transitive",
+      "risk_status": "Transitive dependency (keep updated)",
+      "severity": "Info"
+    },
+    {
+      "package": "grpcio-status",
+      "installed_version": "1.86.0",
+      "declared_in_requirements": "Transitive",
+      "risk_status": "Transitive dependency (keep updated)",
+      "severity": "Info"
+    },
+    {
+      "package": "h11",
+      "installed_version": "0.16.0",
+      "declared_in_requirements": "Transitive",
+      "risk_status": "Transitive dependency (keep updated)",
+      "severity": "Info"
+    },
+    {
+      "package": "h2",
+      "installed_version": "4.4.1",
+      "declared_in_requirements": "Transitive",
+      "risk_status": "Transitive dependency (keep updated)",
+      "severity": "Info"
+    },
+    {
+      "package": "hpack",
+      "installed_version": "4.2.0",
+      "declared_in_requirements": "Transitive",
+      "risk_status": "Transitive dependency (keep updated)",
+      "severity": "Info"
+    },
+    {
+      "package": "httpcore",
+      "installed_version": "1.0.9",
+      "declared_in_requirements": "Transitive",
+      "risk_status": "Transitive dependency (keep updated)",
+      "severity": "Info"
+    },
+    {
+      "package": "httptools",
+      "installed_version": "0.9.0",
+      "declared_in_requirements": "Transitive",
+      "risk_status": "Transitive dependency (keep updated)",
+      "severity": "Info"
+    },
+    {
+      "package": "httpx",
+      "installed_version": "0.28.1",
+      "declared_in_requirements": "Direct",
+      "risk_status": "Reviewed - Pin exact == version for reproducible CI builds",
+      "severity": "Info"
+    },
+    {
+      "package": "hyperframe",
+      "installed_version": "6.1.0",
+      "declared_in_requirements": "Transitive",
+      "risk_status": "Transitive dependency (keep updated)",
+      "severity": "Info"
+    },
+    {
+      "package": "idna",
+      "installed_version": "3.22",
+      "declared_in_requirements": "Transitive",
+      "risk_status": "Transitive dependency (keep updated)",
+      "severity": "Info"
+    },
+    {
+      "package": "iniconfig",
+      "installed_version": "2.3.1",
+      "declared_in_requirements": "Transitive",
+      "risk_status": "Transitive dependency (keep updated)",
+      "severity": "Info"
+    },
+    {
+      "package": "lxml",
+      "installed_version": "6.2.1",
+      "declared_in_requirements": "Transitive",
+      "risk_status": "Transitive dependency (keep updated)",
+      "severity": "Info"
+    },
+    {
+      "package": "msgpack",
+      "installed_version": "1.2.4",
+      "declared_in_requirements": "Transitive",
+      "risk_status": "Transitive dependency (keep updated)",
+      "severity": "Info"
+    },
+    {
+      "package": "opentelemetry-api",
+      "installed_version": "1.46.1",
+      "declared_in_requirements": "Transitive",
+      "risk_status": "Transitive dependency (keep updated)",
+      "severity": "Info"
+    },
+    {
+      "package": "packaging",
+      "installed_version": "26.4",
+      "declared_in_requirements": "Transitive",
+      "risk_status": "Transitive dependency (keep updated)",
+      "severity": "Info"
+    },
+    {
+      "package": "pip",
+      "installed_version": "25.0.1",
+      "declared_in_requirements": "Transitive",
+      "risk_status": "Transitive dependency (keep updated)",
+      "severity": "Info"
+    },
+    {
+      "package": "pluggy",
+      "installed_version": "1.7.0",
+      "declared_in_requirements": "Transitive",
+      "risk_status": "Transitive dependency (keep updated)",
+      "severity": "Info"
+    },
+    {
+      "package": "proto-plus",
+      "installed_version": "1.29.0",
+      "declared_in_requirements": "Transitive",
+      "risk_status": "Transitive dependency (keep updated)",
+      "severity": "Info"
+    },
+    {
+      "package": "protobuf",
+      "installed_version": "7.37.0",
+      "declared_in_requirements": "Transitive",
+      "risk_status": "Transitive dependency (keep updated)",
+      "severity": "Info"
+    },
+    {
+      "package": "pyasn1",
+      "installed_version": "0.6.5",
+      "declared_in_requirements": "Transitive",
+      "risk_status": "Transitive dependency (keep updated)",
+      "severity": "Info"
+    },
+    {
+      "package": "pyasn1_modules",
+      "installed_version": "0.4.2",
+      "declared_in_requirements": "Transitive",
+      "risk_status": "Transitive dependency (keep updated)",
+      "severity": "Info"
+    },
+    {
+      "package": "pycparser",
+      "installed_version": "3.12",
+      "declared_in_requirements": "Transitive",
+      "risk_status": "Transitive dependency (keep updated)",
+      "severity": "Info"
+    },
+    {
+      "package": "pydantic",
+      "installed_version": "2.14.4",
+      "declared_in_requirements": "Direct",
+      "risk_status": "Reviewed - Pin exact == version for reproducible CI builds",
+      "severity": "Info"
+    },
+    {
+      "package": "pydantic_core",
+      "installed_version": "2.50.5",
+      "declared_in_requirements": "Transitive",
+      "risk_status": "Transitive dependency (keep updated)",
+      "severity": "Info"
+    },
+    {
+      "package": "pydantic-settings",
+      "installed_version": "2.16.4",
+      "declared_in_requirements": "Direct",
+      "risk_status": "Reviewed - Pin exact == version for reproducible CI builds",
+      "severity": "Info"
+    },
+    {
+      "package": "Pygments",
+      "installed_version": "2.21.0",
+      "declared_in_requirements": "Transitive",
+      "risk_status": "Transitive dependency (keep updated)",
+      "severity": "Info"
+    },
+    {
+      "package": "PyJWT",
+      "installed_version": "2.15.1",
+      "declared_in_requirements": "Transitive",
+      "risk_status": "Transitive dependency (keep updated)",
+      "severity": "Info"
+    },
+    {
+      "package": "pypdf",
+      "installed_version": "7.3.1",
+      "declared_in_requirements": "Direct",
+      "risk_status": "Reviewed - Pin exact == version for reproducible CI builds",
+      "severity": "Info"
+    },
+    {
+      "package": "pytest",
+      "installed_version": "9.2.0",
+      "declared_in_requirements": "Transitive",
+      "risk_status": "Transitive dependency (keep updated)",
+      "severity": "Info"
+    },
+    {
+      "package": "python-docx",
+      "installed_version": "1.2.0",
+      "declared_in_requirements": "Direct",
+      "risk_status": "Reviewed - Pin exact == version for reproducible CI builds",
+      "severity": "Info"
+    },
+    {
+      "package": "python-dotenv",
+      "installed_version": "1.2.4",
+      "declared_in_requirements": "Direct",
+      "risk_status": "Reviewed - Pin exact == version for reproducible CI builds",
+      "severity": "Info"
+    },
+    {
+      "package": "python-multipart",
+      "installed_version": "0.0.34",
+      "declared_in_requirements": "Direct",
+      "risk_status": "Reviewed - Pin exact == version for reproducible CI builds",
+      "severity": "Info"
+    },
+    {
+      "package": "PyYAML",
+      "installed_version": "6.0.4",
+      "declared_in_requirements": "Transitive",
+      "risk_status": "Transitive dependency (keep updated)",
+      "severity": "Info"
+    },
+    {
+      "package": "requests",
+      "installed_version": "2.34.2",
+      "declared_in_requirements": "Transitive",
+      "risk_status": "Transitive dependency (keep updated)",
+      "severity": "Info"
+    },
+    {
+      "package": "starlette",
+      "installed_version": "1.10.0",
+      "declared_in_requirements": "Transitive",
+      "risk_status": "Transitive dependency (keep updated)",
+      "severity": "Info"
+    },
+    {
+      "package": "typing_extensions",
+      "installed_version": "4.16.0",
+      "declared_in_requirements": "Transitive",
+      "risk_status": "Transitive dependency (keep updated)",
+      "severity": "Info"
+    },
+    {
+      "package": "typing-inspection",
+      "installed_version": "0.4.5",
+      "declared_in_requirements": "Transitive",
+      "risk_status": "Transitive dependency (keep updated)",
+      "severity": "Info"
+    },
+    {
+      "package": "urllib3",
+      "installed_version": "2.8.0",
+      "declared_in_requirements": "Transitive",
+      "risk_status": "Transitive dependency (keep updated)",
+      "severity": "Info"
+    },
+    {
+      "package": "uvicorn",
+      "installed_version": "0.56.0",
+      "declared_in_requirements": "Direct",
+      "risk_status": "Reviewed - Pin exact == version for reproducible CI builds",
+      "severity": "Info"
+    },
+    {
+      "package": "watchfiles",
+      "installed_version": "1.3.0",
+      "declared_in_requirements": "Transitive",
+      "risk_status": "Transitive dependency (keep updated)",
+      "severity": "Info"
+    },
+    {
+      "package": "websockets",
+      "installed_version": "17.4",
+      "declared_in_requirements": "Transitive",
+      "risk_status": "Transitive dependency (keep updated)",
+      "severity": "Info"
+    }
+  ],
+  "dast_checks": [
+    {
+      "check": "Missing Bearer token blocked (GET /api/v1/weakness/me)",
+      "status_code": 401,
+      "passed": true
+    },
+    {
+      "check": "Missing Bearer token blocked (POST /api/v1/weakness/analyze)",
+      "status_code": 401,
+      "passed": true
+    },
+    {
+      "check": "Missing Bearer token blocked (POST /api/v1/resume-interview/prepare)",
+      "status_code": 401,
+      "passed": true
+    },
+    {
+      "check": "Missing Bearer token blocked (POST /api/v1/resume-interview/evaluate)",
+      "status_code": 401,
+      "passed": true
+    },
+    {
+      "check": "Missing Bearer token blocked (GET /api/v1/resume-interview/history)",
+      "status_code": 401,
+      "passed": true
+    },
+    {
+      "check": "Missing Bearer token blocked (POST /api/v1/group-discussion/start)",
+      "status_code": 401,
+      "passed": true
+    },
+    {
+      "check": "Missing Bearer token blocked (POST /api/v1/group-discussion/respond)",
+      "status_code": 401,
+      "passed": true
+    },
+    {
+      "check": "Missing Bearer token blocked (POST /api/v1/group-discussion/evaluate)",
+      "status_code": 401,
+      "passed": true
+    },
+    {
+      "check": "Missing Bearer token blocked (GET /api/v1/group-discussion/history)",
+      "status_code": 401,
+      "passed": true
+    },
+    {
+      "check": "Missing Bearer token blocked (GET /api/v1/comparison/me)",
+      "status_code": 401,
+      "passed": true
+    },
+    {
+      "check": "Missing Bearer token blocked (GET /api/v1/challenges/daily)",
+      "status_code": 401,
+      "passed": true
+    },
+    {
+      "check": "Missing Bearer token blocked (POST /api/v1/challenges/complete)",
+      "status_code": 401,
+      "passed": true
+    },
+    {
+      "check": "Invalid/forged JWT rejected on /api/v1/users/me",
+      "status_code": 503,
+      "passed": true
+    },
+    {
+      "check": "Health endpoint responds without leaking stack traces",
+      "status_code": 200,
+      "passed": true
+    },
+    {
+      "check": "SQLi-style query param rejected/isolated on /api/v1/interview/questions",
+      "status_code": 422,
+      "passed": true
+    }
+  ]
+}

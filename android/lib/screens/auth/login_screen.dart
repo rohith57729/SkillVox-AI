@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../providers/auth_provider.dart';
+import '../../services/firebase_service.dart';
 import '../../widgets/common_widgets.dart';
 import '../home/main_shell_screen.dart';
 import 'register_screen.dart';
@@ -45,7 +46,7 @@ class _LoginScreenState extends State<LoginScreen> {
         (_) => false,
       );
     } catch (err) {
-      setState(() => _error = err.toString().replaceFirst('Exception: ', ''));
+      if (mounted) setState(() => _error = FirebaseService.formatAuthError(err));
     } finally {
       if (mounted) setState(() => _loading = false);
     }
@@ -68,7 +69,7 @@ class _LoginScreenState extends State<LoginScreen> {
         SnackBar(content: Text('Password reset email sent to $email')),
       );
     } catch (err) {
-      setState(() => _error = err.toString());
+      if (mounted) setState(() => _error = FirebaseService.formatAuthError(err));
     }
   }
 

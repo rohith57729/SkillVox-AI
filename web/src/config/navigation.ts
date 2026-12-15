@@ -20,25 +20,20 @@ import {
   GraduationCap,
   Grid,
   Headphones,
-  Home,
   Languages,
   Layers,
-  LayoutDashboard,
   LineChart,
   MessageSquare,
   MessagesSquare,
   Mic,
   Presentation,
   Repeat,
-  Settings,
   ShieldAlert,
-  Sliders,
   Sparkles,
   Swords,
   Target,
   Timer,
   TrendingUp,
-  UserCircle,
   Users,
   Volume2,
 } from "lucide-react";
@@ -47,7 +42,7 @@ export interface NavItem {
   to: string;
   label: string;
   description: string;
-  Icon: typeof LayoutDashboard;
+  Icon: typeof MessageSquare;
 }
 
 export interface NavCategory {
@@ -55,49 +50,11 @@ export interface NavCategory {
   title: string;
   hubPath: string;
   description: string;
-  Icon: typeof LayoutDashboard;
+  Icon: typeof MessageSquare;
   items: NavItem[];
 }
 
 export const NAV_CATEGORIES: NavCategory[] = [
-  {
-    id: "home",
-    title: "Home & Account",
-    hubPath: "/overview/home",
-    description:
-      "Access your main performance dashboard, manage your student/job-seeker profile, adjust preferences, and set languages.",
-    Icon: Home,
-    items: [
-      {
-        to: "/dashboard",
-        label: "Dashboard",
-        description:
-          "View your overall communication score, speaking & grammar stats, quick actions, and recent sessions.",
-        Icon: LayoutDashboard,
-      },
-      {
-        to: "/profile",
-        label: "User Profile",
-        description:
-          "Update your name, education background, career goal, and current communication skill level.",
-        Icon: UserCircle,
-      },
-      {
-        to: "/settings",
-        label: "Settings",
-        description:
-          "Manage account behavior, microphone/coaching preferences, and privacy settings.",
-        Icon: Settings,
-      },
-      {
-        to: "/language-preferences",
-        label: "Language Preferences",
-        description:
-          "Choose your native language and target learning language for multilingual coaching.",
-        Icon: Sliders,
-      },
-    ],
-  },
   {
     id: "practice",
     title: "Communication Practice",

@@ -39,6 +39,7 @@ import { WorkplaceMeetingPage } from "./pages/Lab/WorkplaceMeetingPage";
 import { WeaknessHeatmapPage } from "./pages/Lab/WeaknessHeatmapPage";
 import { CategoryOverviewPage } from "./pages/Category/CategoryOverviewPage";
 import { LiveRecordingPage } from "./pages/LiveRecording/LiveRecordingPage";
+import { RecentActivityPage } from "./pages/RecentActivity/RecentActivityPage";
 
 export default function App() {
   return (
@@ -57,6 +58,7 @@ export default function App() {
 
               {/* Home & Account */}
               <Route path="/dashboard" element={<DashboardPage />} />
+              <Route path="/recent-activity" element={<RecentActivityPage />} />
               <Route path="/profile" element={<ProfilePage />} />
               <Route path="/settings" element={<SettingsPage />} />
               <Route

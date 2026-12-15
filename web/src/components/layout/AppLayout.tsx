@@ -1,8 +1,29 @@
 import { useState } from "react";
 import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
-import { ArrowLeft, ChevronRight, LogOut, Menu, Sparkles, X } from "lucide-react";
+import {
+  ArrowLeft,
+  BarChart3,
+  Briefcase,
+  ChevronRight,
+  History,
+  LayoutDashboard,
+  LogOut,
+  Menu,
+  Settings,
+  Sliders,
+  Sparkles,
+  UserCircle,
+  X,
+} from "lucide-react";
 import { NAV_CATEGORIES, findCategoryByPath } from "../../config/navigation";
 import { useAuth } from "../../context/AuthContext";
+
+const PRIMARY_NAV = [
+  { to: "/dashboard", label: "Dashboard", Icon: LayoutDashboard },
+  { to: "/recent-activity", label: "Recent Activity", Icon: History },
+  { to: "/interview", label: "Mock Interview", Icon: Briefcase },
+  { to: "/reports", label: "Progress Reports", Icon: BarChart3 },
+];
 
 export function AppLayout() {
   const { user, profile, logout } = useAuth();
@@ -55,6 +76,29 @@ export function AppLayout() {
         className="sidebar-scroll flex-1 min-h-0 overflow-y-auto px-3 py-4 space-y-1.5"
       >
         <p className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-sky-300/80">
+          Home
+        </p>
+        {PRIMARY_NAV.map((item) => {
+          const isCurrent = location.pathname === item.to;
+          const NavIcon = item.Icon;
+          return (
+            <Link
+              key={item.to}
+              to={item.to}
+              onClick={() => setMobileOpen(false)}
+              className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-[13.5px] transition-all ${
+                isCurrent
+                  ? "bg-gradient-to-r from-sky-400/25 to-brand-secondary/35 text-white font-semibold border border-sky-300/35 shadow-sm"
+                  : "text-slate-200 font-medium hover:bg-white/10 hover:text-white border border-transparent"
+              }`}
+            >
+              <NavIcon className="h-4 w-4 text-sky-300" />
+              <span>{item.label}</span>
+            </Link>
+          );
+        })}
+
+        <p className="px-3 pt-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-sky-300/80">
           Modules
         </p>
         {NAV_CATEGORIES.map((category) => {
@@ -99,12 +143,38 @@ export function AppLayout() {
         })}
       </nav>
 
-      <div className="shrink-0 border-t border-white/10 p-4">
-        <div className="mb-3 rounded-xl bg-white/5 px-3 py-2">
+      <div className="shrink-0 border-t border-white/10 p-4 space-y-2.5">
+        <div className="rounded-xl bg-white/5 px-3 py-2">
           <p className="truncate text-sm font-medium text-white">{displayName}</p>
           <p className="truncate text-xs text-slate-300">
             {profile?.careerGoal || "Communication Learner"}
           </p>
+        </div>
+        <div className="grid grid-cols-3 gap-1.5 text-[11px]">
+          <Link
+            to="/profile"
+            onClick={() => setMobileOpen(false)}
+            className="flex items-center justify-center gap-1 rounded-lg bg-white/5 px-2 py-1.5 text-slate-200 hover:bg-white/15"
+          >
+            <UserCircle className="h-3.5 w-3.5" />
+            Profile
+          </Link>
+          <Link
+            to="/language-preferences"
+            onClick={() => setMobileOpen(false)}
+            className="flex items-center justify-center gap-1 rounded-lg bg-white/5 px-2 py-1.5 text-slate-200 hover:bg-white/15"
+          >
+            <Sliders className="h-3.5 w-3.5" />
+            Lang
+          </Link>
+          <Link
+            to="/settings"
+            onClick={() => setMobileOpen(false)}
+            className="flex items-center justify-center gap-1 rounded-lg bg-white/5 px-2 py-1.5 text-slate-200 hover:bg-white/15"
+          >
+            <Settings className="h-3.5 w-3.5" />
+            Settings
+          </Link>
         </div>
         <button
           type="button"

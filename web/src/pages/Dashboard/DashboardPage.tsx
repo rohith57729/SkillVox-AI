@@ -9,16 +9,20 @@ import {
   Clock,
   Mic,
   Sparkles,
-  Volume2,
 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import { subscribeToPracticeSessions } from "../../services/firestoreService";
-import { fetchBackendStatus } from "../../services/aiApiService";
 import { ScoreCard } from "../../components/common/ScoreCard";
 import { StatusBanner } from "../../components/common/StatusBanner";
-import type { BackendSystemStatus, PracticeSession } from "../../types/models";
+import type { PracticeSession } from "../../types/models";
 
 const QUICK_ACTIONS = [
+  {
+    to: "/live-recording",
+    title: "Live Voice Recording",
+    subtitle: "Record with waveform, live STT, AI analysis & replay",
+    Icon: AudioWaveform,
+  },
   {
     to: "/practice",
     title: "AI Speaking Practice",
@@ -32,14 +36,8 @@ const QUICK_ACTIONS = [
     Icon: Briefcase,
   },
   {
-    to: "/pronunciation",
-    title: "Pronunciation Drill",
-    subtitle: "Record target phrases & compare accuracy",
-    Icon: Volume2,
-  },
-  {
     to: "/grammar",
-    title: "Grammar & Vocabulary",
+    title: "Grammar Coach",
     subtitle: "Correct sentences & upgrade word choices",
     Icon: BookOpenCheck,
   },
@@ -49,8 +47,6 @@ export function DashboardPage() {
   const { user, profile, progress } = useAuth();
   const [recentSessions, setRecentSessions] = useState<PracticeSession[]>([]);
   const [sessionsError, setSessionsError] = useState<string | null>(null);
-  const [backendStatus, setBackendStatus] = useState<BackendSystemStatus | null>(null);
-  const [backendOffline, setBackendOffline] = useState(false);
 
   useEffect(() => {
     if (!user) return;
@@ -65,17 +61,6 @@ export function DashboardPage() {
     );
     return unsub;
   }, [user]);
-
-  useEffect(() => {
-    fetchBackendStatus()
-      .then((status) => {
-        setBackendStatus(status);
-        setBackendOffline(false);
-      })
-      .catch(() => {
-        setBackendOffline(true);
-      });
-  }, []);
 
   const firstName = (profile?.name || user?.displayName || "Learner").split(" ")[0];
 
@@ -92,22 +77,6 @@ export function DashboardPage() {
           {progress?.completedSessions ?? 0} completed sessions
         </p>
       </div>
-
-      {/* Backend / AI Readiness Notice */}
-      {backendOffline && (
-        <StatusBanner
-          variant="warning"
-          title="AI Backend Not Running Locally"
-          message="Your Firebase Auth and Firestore sync are active, but the Python FastAPI backend at VITE_AI_BACKEND_URL is unreachable. Start backend uvicorn on port 8000 for live AI analysis."
-        />
-      )}
-      {backendStatus && !backendStatus.services.llm_analysis?.configured && (
-        <StatusBanner
-          variant="info"
-          title="AI API Key Needed for Live Scoring"
-          message={backendStatus.services.llm_analysis.detail}
-        />
-      )}
 
       {/* Score Overview Cards */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -232,10 +201,10 @@ export function DashboardPage() {
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-lg font-semibold text-slate-900">Recent Activities</h2>
           <Link
-            to="/reports"
+            to="/recent-activity"
             className="text-xs font-semibold text-brand-secondary hover:underline"
           >
-            View full report
+            View all activity
           </Link>
         </div>
 

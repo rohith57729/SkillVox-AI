@@ -1,6 +1,7 @@
 import {
   collection,
   doc,
+  getDoc,
   limit,
   onSnapshot,
   orderBy,
@@ -18,6 +19,54 @@ import type {
   UserProfile,
   UserProgress,
 } from "../types/models";
+
+export async function ensureUserRecordsIfMissing(
+  uid: string,
+  fallback: { name: string; email: string; photoUrl?: string | null }
+): Promise<void> {
+  try {
+    const userRef = doc(db, "users", uid);
+    const userSnap = await getDoc(userRef);
+    if (!userSnap.exists()) {
+      await setDoc(
+        userRef,
+        {
+          uid,
+          name: fallback.name || "Learner",
+          email: fallback.email || "",
+          education: "",
+          careerGoal: "",
+          skillLevel: "beginner",
+          photoUrl: fallback.photoUrl ?? null,
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp(),
+        },
+        { merge: true }
+      );
+    }
+
+    const progRef = doc(db, "progress", uid);
+    const progSnap = await getDoc(progRef);
+    if (!progSnap.exists()) {
+      await setDoc(
+        progRef,
+        {
+          userId: uid,
+          grammarScore: 0,
+          fluencyScore: 0,
+          vocabularyScore: 0,
+          clarityScore: 0,
+          overallScore: 0,
+          completedSessions: 0,
+          updatedAt: serverTimestamp(),
+        },
+        { merge: true }
+      );
+    }
+  } catch {
+    // Non-fatal if offline; subscriptions hydrate when online.
+  }
+}
 
 export async function createInitialUserRecords(
   uid: string,

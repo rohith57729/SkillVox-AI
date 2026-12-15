@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../providers/auth_provider.dart';
+import '../../services/firebase_service.dart';
 import '../../widgets/common_widgets.dart';
 import '../auth/auth_portal_screen.dart';
 
@@ -19,14 +20,18 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Future<void> _sendReset() async {
     final auth = context.read<AppAuthProvider>();
     final email = auth.user?.email;
-    if (email == null || email.isEmpty) return;
+    if (email == null || email.isEmpty) {
+      setState(() => _bannerMsg =
+          'Password reset is only available for Email & Password accounts.');
+      return;
+    }
     try {
       await auth.firebaseService.sendPasswordReset(email);
       if (!mounted) return;
       setState(() => _bannerMsg = 'Password reset email sent to $email.');
     } catch (err) {
       if (!mounted) return;
-      setState(() => _bannerMsg = err.toString().replaceFirst('Exception: ', ''));
+      setState(() => _bannerMsg = FirebaseService.formatAuthError(err));
     }
   }
 

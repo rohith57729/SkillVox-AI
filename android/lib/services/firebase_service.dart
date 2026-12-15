@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -14,8 +15,112 @@ class FirebaseService {
   Stream<User?> get authStateChanges => _auth.authStateChanges();
   User? get currentUser => _auth.currentUser;
 
-  Future<UserCredential> signIn(String email, String password) {
-    return _auth.signInWithEmailAndPassword(email: email, password: password);
+  static String formatAuthError(Object err) {
+    if (err is TimeoutException) {
+      return 'Request timed out. Please check your internet connection and try again.';
+    }
+    if (err is FirebaseAuthException) {
+      switch (err.code) {
+        case 'user-not-found':
+          return 'Account not found with this email. Please check your email or sign up.';
+        case 'wrong-password':
+          return 'Password is incorrect. Please check your password or tap Forgot password?.';
+        case 'invalid-credential':
+        case 'INVALID_LOGIN_CREDENTIALS':
+          return 'Account not found or password is incorrect. Double-check your email and password, or tap Sign Up.';
+        case 'invalid-email':
+          return 'Please enter a valid email address.';
+        case 'email-already-in-use':
+          return 'An account already exists with this email. Please switch to Login.';
+        case 'weak-password':
+          return 'Password is too weak. Please use at least 6 characters.';
+        case 'too-many-requests':
+          return 'Too many failed attempts. Please wait a moment or reset your password.';
+        case 'network-request-failed':
+          return 'Network error. Please check your internet connection and try again.';
+        case 'user-disabled':
+          return 'This account has been disabled.';
+        case 'invalid-phone-number':
+          return 'Enter a valid phone number with country code (e.g. +919876543210).';
+        case 'invalid-verification-code':
+          return 'Invalid OTP code. Please check the 6-digit SMS code and try again.';
+        case 'session-expired':
+          return 'OTP code expired. Please request a new OTP.';
+        case 'quota-exceeded':
+          return 'Daily SMS OTP limit reached. Please try again later or sign in with Email or Google.';
+        case 'web-context-canceled':
+        case 'canceled':
+          return 'Sign-in was canceled.';
+        default:
+          return err.message ?? 'Authentication failed. Please try again.';
+      }
+    }
+    return err.toString().replaceFirst('Exception: ', '');
+  }
+
+  Future<UserCredential> signInWithGoogle() async {
+    final provider = GoogleAuthProvider();
+    provider.addScope('email');
+    provider.addScope('profile');
+    final cred = await _auth
+        .signInWithProvider(provider)
+        .timeout(const Duration(seconds: 45));
+    if (cred.user != null) {
+      unawaited(ensureUserRecordsIfMissing(cred.user!));
+    }
+    return cred;
+  }
+
+  Future<UserCredential> signIn(String email, String password) async {
+    final cred = await _auth
+        .signInWithEmailAndPassword(email: email, password: password)
+        .timeout(const Duration(seconds: 25));
+    // Ensure Firestore profile/progress exist without blocking login if network is slow.
+    if (cred.user != null) {
+      unawaited(ensureUserRecordsIfMissing(cred.user!));
+    }
+    return cred;
+  }
+
+  Future<void> ensureUserRecordsIfMissing(User user) async {
+    try {
+      final userRef = _db.collection('users').doc(user.uid);
+      final userSnap = await userRef.get().timeout(const Duration(seconds: 8));
+      if (!userSnap.exists) {
+        await userRef.set({
+          'uid': user.uid,
+          'name': (user.displayName ?? '').trim().isNotEmpty
+              ? user.displayName!.trim()
+              : ((user.email ?? '').isNotEmpty
+                  ? user.email!.split('@').first
+                  : (user.phoneNumber ?? 'Learner')),
+          'email': user.email ?? (user.phoneNumber ?? ''),
+          'education': '',
+          'careerGoal': '',
+          'skillLevel': 'beginner',
+          'photoUrl': null,
+          'createdAt': FieldValue.serverTimestamp(),
+          'updatedAt': FieldValue.serverTimestamp(),
+        }, SetOptions(merge: true));
+      }
+
+      final progRef = _db.collection('progress').doc(user.uid);
+      final progSnap = await progRef.get().timeout(const Duration(seconds: 8));
+      if (!progSnap.exists) {
+        await progRef.set({
+          'userId': user.uid,
+          'grammarScore': 0,
+          'fluencyScore': 0,
+          'vocabularyScore': 0,
+          'clarityScore': 0,
+          'overallScore': 0,
+          'completedSessions': 0,
+          'updatedAt': FieldValue.serverTimestamp(),
+        }, SetOptions(merge: true));
+      }
+    } catch (_) {
+      // Non-fatal; Firestore streams will hydrate when online.
+    }
   }
 
   Future<UserCredential> register({
@@ -60,7 +165,9 @@ class FirebaseService {
   }
 
   Future<void> sendPasswordReset(String email) {
-    return _auth.sendPasswordResetEmail(email: email);
+    return _auth
+        .sendPasswordResetEmail(email: email)
+        .timeout(const Duration(seconds: 20));
   }
 
   Future<void> signOut() {

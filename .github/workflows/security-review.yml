@@ -1,0 +1,78 @@
+name: Backend Security Review
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  security-review:
+    name: SAST, Dependency & API Security Assessment
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Detect Backend Technology Stack
+        id: detect
+        run: |
+          if [ -f "backend/requirements.txt" ]; then
+            echo "stack=python-fastapi" >> "$GITHUB_OUTPUT"
+          elif [ -f "package.json" ]; then
+            echo "stack=nodejs" >> "$GITHUB_OUTPUT"
+          else
+            echo "stack=generic" >> "$GITHUB_OUTPUT"
+          fi
+          echo "Detected stack: $(cat $GITHUB_OUTPUT | grep stack)"
+
+      - name: Set up Python & Node.js
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install Backend & Excel Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r backend/requirements.txt pip-audit
+          cd selenium-tests && npm install --no-audit --no-fund exceljs
+
+      - name: Run Dependency Vulnerability Scan (pip-audit)
+        continue-on-error: true
+        run: |
+          pip-audit -r backend/requirements.txt --format json --output dependency-audit.json || true
+
+      - name: Run Gitleaks Secret Scan
+        uses: gitleaks/gitleaks-action@v2
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Run SAST, Non-Destructive DAST & Generate Security Reports
+        id: audit
+        run: |
+          python security-audit/run_security_audit.py
+
+      - name: Upload Security Assessment Artifacts (Markdown + Excel)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: security-review-reports
+          path: |
+            Vulnerability Test Results/security-review.md
+            Vulnerability Test Results/executive-summary.md
+            Vulnerability Test Results/dependency-report.md
+            Vulnerability Test Results/endpoint-inventory.xlsx
+            Vulnerability Test Results/findings.xlsx
+
+      - name: Publish GitHub Action Summary
+        if: always()
+        run: |
+          cat "Vulnerability Test Results/executive-summary.md" >> "$GITHUB_STEP_SUMMARY"

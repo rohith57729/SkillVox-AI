@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
-import { CheckCircle2, Loader2, Sparkles } from "lucide-react";
+import { CheckCircle2, Eye, EyeOff, Loader2, Sparkles } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import { StatusBanner } from "../../components/common/StatusBanner";
 import type { SkillLevel } from "../../types/models";
@@ -16,7 +16,7 @@ const HIGHLIGHTS = [
 ];
 
 export function AuthPortalPage({ initialMode = "login" }: AuthPortalPageProps) {
-  const { user, loading, login, register } = useAuth();
+  const { user, loading, login, loginWithGoogle, register } = useAuth();
   const navigate = useNavigate();
 
   const [mode, setMode] = useState<"login" | "register">(initialMode);
@@ -24,11 +24,13 @@ export function AuthPortalPage({ initialMode = "login" }: AuthPortalPageProps) {
   // Login state
   const [loginEmail, setLoginEmail] = useState("");
   const [loginPassword, setLoginPassword] = useState("");
+  const [showLoginPass, setShowLoginPass] = useState(false);
 
   // Sign up state
   const [name, setName] = useState("");
   const [regEmail, setRegEmail] = useState("");
   const [regPassword, setRegPassword] = useState("");
+  const [showRegPass, setShowRegPass] = useState(false);
   const [education, setEducation] = useState("");
   const [careerGoal, setCareerGoal] = useState("");
   const [skillLevel, setSkillLevel] = useState<SkillLevel>("beginner");
@@ -39,6 +41,19 @@ export function AuthPortalPage({ initialMode = "login" }: AuthPortalPageProps) {
   function switchMode(nextMode: "login" | "register") {
     setError(null);
     setMode(nextMode);
+  }
+
+  async function handleGoogleLogin() {
+    setError(null);
+    setSubmitting(true);
+    try {
+      await loginWithGoogle();
+      navigate("/dashboard");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Google sign-in failed.");
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   async function handleLoginSubmit(e: FormEvent) {
@@ -195,7 +210,7 @@ export function AuthPortalPage({ initialMode = "login" }: AuthPortalPageProps) {
             <div className="mt-6">
               <h2 className="text-xl font-bold text-slate-900">Welcome back</h2>
               <p className="mt-1 text-sm text-slate-600">
-                Sign in with your account to open your dashboard.
+                Sign in with Email or Google to open your dashboard.
               </p>
 
               <form onSubmit={handleLoginSubmit} className="mt-5 space-y-4">
@@ -229,15 +244,25 @@ export function AuthPortalPage({ initialMode = "login" }: AuthPortalPageProps) {
                       Forgot password?
                     </Link>
                   </div>
-                  <input
-                    id="login-password"
-                    type="password"
-                    required
-                    value={loginPassword}
-                    onChange={(e) => setLoginPassword(e.target.value)}
-                    placeholder="••••••••"
-                    className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-brand-secondary focus:outline-none focus:ring-2 focus:ring-brand-secondary/20"
-                  />
+                  <div className="relative mt-1.5">
+                    <input
+                      id="login-password"
+                      type={showLoginPass ? "text" : "password"}
+                      required
+                      value={loginPassword}
+                      onChange={(e) => setLoginPassword(e.target.value)}
+                      placeholder="••••••••"
+                      className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 pr-10 text-sm focus:border-brand-secondary focus:outline-none focus:ring-2 focus:ring-brand-secondary/20"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowLoginPass((v) => !v)}
+                      aria-label="Toggle password visibility"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                    >
+                      {showLoginPass ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                    </button>
+                  </div>
                 </div>
 
                 <button
@@ -249,6 +274,22 @@ export function AuthPortalPage({ initialMode = "login" }: AuthPortalPageProps) {
                   {submitting ? "Signing in..." : "Login to Dashboard"}
                 </button>
               </form>
+
+              <div className="my-5 flex items-center gap-3">
+                <div className="h-px flex-1 bg-slate-200" />
+                <span className="text-[11px] font-semibold text-slate-400">OR</span>
+                <div className="h-px flex-1 bg-slate-200" />
+              </div>
+
+              <button
+                type="button"
+                disabled={submitting}
+                onClick={handleGoogleLogin}
+                className="flex w-full items-center justify-center gap-2.5 rounded-xl border border-slate-300 bg-white py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-50 disabled:opacity-60 transition-colors"
+              >
+                <span className="font-bold text-base text-brand-primary">G</span>
+                Continue with Google
+              </button>
 
               <p className="mt-5 text-center text-sm text-slate-600">
                 Don&apos;t have an account?{" "}
@@ -328,16 +369,26 @@ export function AuthPortalPage({ initialMode = "login" }: AuthPortalPageProps) {
                     >
                       Password * (min 6 chars)
                     </label>
-                    <input
-                      id="reg-password"
-                      type="password"
-                      required
-                      minLength={6}
-                      value={regPassword}
-                      onChange={(e) => setRegPassword(e.target.value)}
-                      placeholder="••••••••"
-                      className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-brand-secondary focus:outline-none focus:ring-2 focus:ring-brand-secondary/20"
-                    />
+                    <div className="relative mt-1.5">
+                      <input
+                        id="reg-password"
+                        type={showRegPass ? "text" : "password"}
+                        required
+                        minLength={6}
+                        value={regPassword}
+                        onChange={(e) => setRegPassword(e.target.value)}
+                        placeholder="••••••••"
+                        className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 pr-10 text-sm focus:border-brand-secondary focus:outline-none focus:ring-2 focus:ring-brand-secondary/20"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowRegPass((v) => !v)}
+                        aria-label="Toggle registration password visibility"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                      >
+                        {showRegPass ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                      </button>
+                    </div>
                   </div>
                 </div>
 

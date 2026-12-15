@@ -3,7 +3,9 @@ import 'package:provider/provider.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../providers/auth_provider.dart';
+import '../../services/firebase_service.dart';
 import '../../widgets/common_widgets.dart';
+import '../home/main_shell_screen.dart';
 
 class AuthPortalScreen extends StatefulWidget {
   final int initialTab;
@@ -31,6 +33,8 @@ class _AuthPortalScreenState extends State<AuthPortalScreen> {
 
   late int _tabIndex = widget.initialTab;
   bool _loading = false;
+  bool _obscureLoginPass = true;
+  bool _obscureRegPass = true;
   String? _error;
 
   @override
@@ -58,9 +62,14 @@ class _AuthPortalScreenState extends State<AuthPortalScreen> {
         _loginPasswordCtrl.text,
       );
       if (!mounted) return;
-      Navigator.of(context).popUntil((route) => route.isFirst);
+      Navigator.of(context).pushAndRemoveUntil(
+        smoothFadeSlideRoute(const MainShellScreen()),
+        (_) => false,
+      );
     } catch (err) {
-      setState(() => _error = err.toString().replaceFirst('Exception: ', ''));
+      if (mounted) {
+        setState(() => _error = FirebaseService.formatAuthError(err));
+      }
     } finally {
       if (mounted) setState(() => _loading = false);
     }
@@ -83,9 +92,36 @@ class _AuthPortalScreenState extends State<AuthPortalScreen> {
         skillLevel: _skillLevel,
       );
       if (!mounted) return;
-      Navigator.of(context).popUntil((route) => route.isFirst);
+      Navigator.of(context).pushAndRemoveUntil(
+        smoothFadeSlideRoute(const MainShellScreen()),
+        (_) => false,
+      );
     } catch (err) {
-      setState(() => _error = err.toString().replaceFirst('Exception: ', ''));
+      if (mounted) {
+        setState(() => _error = FirebaseService.formatAuthError(err));
+      }
+    } finally {
+      if (mounted) setState(() => _loading = false);
+    }
+  }
+
+  Future<void> _signInGoogle() async {
+    setState(() {
+      _loading = true;
+      _error = null;
+    });
+    try {
+      final auth = context.read<AppAuthProvider>();
+      await auth.firebaseService.signInWithGoogle();
+      if (!mounted) return;
+      Navigator.of(context).pushAndRemoveUntil(
+        smoothFadeSlideRoute(const MainShellScreen()),
+        (_) => false,
+      );
+    } catch (err) {
+      if (mounted) {
+        setState(() => _error = FirebaseService.formatAuthError(err));
+      }
     } finally {
       if (mounted) setState(() => _loading = false);
     }
@@ -108,7 +144,9 @@ class _AuthPortalScreenState extends State<AuthPortalScreen> {
         SnackBar(content: Text('Password reset email sent to $email')),
       );
     } catch (err) {
-      setState(() => _error = err.toString().replaceFirst('Exception: ', ''));
+      if (mounted) {
+        setState(() => _error = FirebaseService.formatAuthError(err));
+      }
     }
   }
 
@@ -276,7 +314,7 @@ class _AuthPortalScreenState extends State<AuthPortalScreen> {
                           ),
                           const SizedBox(height: 4),
                           const Text(
-                            'Sign in with your account to continue.',
+                            'Sign in with Email or Google to continue.',
                             style: TextStyle(
                                 fontSize: 13, color: AppColors.textMuted),
                           ),
@@ -295,10 +333,17 @@ class _AuthPortalScreenState extends State<AuthPortalScreen> {
                           const SizedBox(height: 14),
                           TextFormField(
                             controller: _loginPasswordCtrl,
-                            obscureText: true,
-                            decoration: const InputDecoration(
+                            obscureText: _obscureLoginPass,
+                            decoration: InputDecoration(
                               labelText: 'Password',
-                              prefixIcon: Icon(Icons.lock_outline),
+                              prefixIcon: const Icon(Icons.lock_outline),
+                              suffixIcon: IconButton(
+                                icon: Icon(_obscureLoginPass
+                                    ? Icons.visibility_outlined
+                                    : Icons.visibility_off_outlined),
+                                onPressed: () => setState(() =>
+                                    _obscureLoginPass = !_obscureLoginPass),
+                              ),
                             ),
                             validator: (v) => (v == null || v.isEmpty)
                                 ? 'Enter your password'
@@ -324,6 +369,26 @@ class _AuthPortalScreenState extends State<AuthPortalScreen> {
                                     ),
                                   )
                                 : const Text('Login to Dashboard'),
+                          ),
+                          const SizedBox(height: 12),
+                          const Row(
+                            children: [
+                              Expanded(child: Divider()),
+                              Padding(
+                                padding: EdgeInsets.symmetric(horizontal: 10),
+                                child: Text('OR',
+                                    style: TextStyle(
+                                        fontSize: 11.5,
+                                        color: AppColors.textMuted)),
+                              ),
+                              Expanded(child: Divider()),
+                            ],
+                          ),
+                          const SizedBox(height: 12),
+                          OutlinedButton.icon(
+                            onPressed: _loading ? null : _signInGoogle,
+                            icon: const Icon(Icons.g_mobiledata, size: 24),
+                            label: const Text('Continue with Google'),
                           ),
                         ],
                       ),
@@ -375,9 +440,16 @@ class _AuthPortalScreenState extends State<AuthPortalScreen> {
                           const SizedBox(height: 12),
                           TextFormField(
                             controller: _regPasswordCtrl,
-                            obscureText: true,
-                            decoration: const InputDecoration(
+                            obscureText: _obscureRegPass,
+                            decoration: InputDecoration(
                               labelText: 'Password * (min 6 characters)',
+                              suffixIcon: IconButton(
+                                icon: Icon(_obscureRegPass
+                                    ? Icons.visibility_outlined
+                                    : Icons.visibility_off_outlined),
+                                onPressed: () => setState(
+                                    () => _obscureRegPass = !_obscureRegPass),
+                              ),
                             ),
                             validator: (v) => (v == null || v.length < 6)
                                 ? 'Minimum 6 characters'
